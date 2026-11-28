@@ -1,7 +1,6 @@
 # Changelog
 
 ## 1.0.0 (not released yet)
-- **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
 the folder features. Mod id `vanilla-finest-fixes`, one jar per Minecraft version (1.21.1, 1.21.11,
@@ -62,3 +61,4 @@ when its mod has another version.
   session. Shader packs' distant-terrain shaders compile again when the pack uses a value Iris does not
   provide on this Minecraft version (Complementary r5.10 in the End on 26.3: `inIceCaves`); such values
   are set to 0, the pack's own default, and shaders that already compile are not changed.
+- **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
