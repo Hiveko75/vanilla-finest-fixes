@@ -37,10 +37,18 @@ public final class EsmSoundNames {
     private EsmSoundNames() {
     }
 
-    /** A readable name for a sound id ("minecraft:entity.enderman.scream"), or null to keep the id. */
+    /**
+     * A readable name for a sound id, as ESM shows it ("entity.enderman.scream:minecraft") or the usual way round
+     * ("minecraft:entity.enderman.scream"), or null to keep the id.
+     */
     public static String name(String id) {
-        Identifier sound = Identifier.tryParse(id);
-        if (sound == null || id.indexOf(':') < 0) return null;
+        int colon = id.indexOf(':');
+        if (colon < 0) return null;
+        // ESM 4.06 shows sounds as "path:namespace" ("block.piston.contract:minecraft"); accept both orders
+        String left = id.substring(0, colon), right = id.substring(colon + 1);
+        Identifier sound = left.contains(".") && !right.contains(".")
+                ? Identifier.tryBuild(right, left) : Identifier.tryParse(id);
+        if (sound == null) return null;
         Language lang = Language.getInstance();
         String ns = sound.getNamespace();
         String path = sound.getPath();
