@@ -63,7 +63,8 @@ when its mod has another version.
   provide on this Minecraft version (Complementary r5.10 in the End on 26.3: `inIceCaves`); such values
   are set to 0, the pack's own default, and shaders that already compile are not changed.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
-- **Axiom 6.1 (26.3):** its editor is all English while the Hungarian Axiom Editor add-on is off. Axiom takes some
-  editor texts from the same keys as its Alt menu and settings (View options, world properties, key bindings),
-  which are Hungarian for the Alt menu; while the editor is open those come in English. Outside the editor, in
-  English, or with the add-on on, nothing changes.
+- **Axiom 6.1 and Flashback (26.3):** their editors are all English while the Hungarian Axiom Editor / Flashback
+  Editor add-on is off. Both take some editor texts from the same keys as their other screens (Axiom: View
+  options, world properties, key bindings of the Alt menu and settings; Flashback: movement, export and advanced
+  options of its settings and the replay list), which are Hungarian there; while the editor is open those come
+  in English. Outside the editor, in English, or with the add-on on, nothing changes.

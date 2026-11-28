@@ -12,7 +12,7 @@
     "immersivestorms.SandstormParticlesMixin",
     "gnetum.GnetumSodiumPageMixin",
     "flashback.FlashbackIconBarMixin",
-    "axiom.AxiomEditorLanguageMixin"
+    "editors.EditorLanguageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -58,7 +58,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.esm.")) return "extremesoundmuffler";
         if (mixinClassName.contains(".mixin.betterclouds.")) return "betterclouds";
         if (mixinClassName.contains(".mixin.flashback.")) return "flashback";
-        if (mixinClassName.contains(".mixin.axiom.")) return "axiom";
         if (mixinClassName.endsWith(".mixin.weather.SodiumWeatherRangeMixin")) return "sodium.weather";
         return null;
     }
