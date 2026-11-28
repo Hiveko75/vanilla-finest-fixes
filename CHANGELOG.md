@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0 (not released yet)
+- **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
 the folder features. Mod id `vanilla-finest-fixes`, one jar per Minecraft version (1.21.1, 1.21.11,
