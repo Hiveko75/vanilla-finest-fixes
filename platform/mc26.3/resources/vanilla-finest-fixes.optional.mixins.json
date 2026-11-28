@@ -11,7 +11,8 @@
     "weather.OptionsWeatherRadiusMixin",
     "immersivestorms.SandstormParticlesMixin",
     "gnetum.GnetumSodiumPageMixin",
-    "flashback.FlashbackIconBarMixin"
+    "flashback.FlashbackIconBarMixin",
+    "axiom.AxiomEditorLanguageMixin"
   ],
   "injectors": {
     "defaultRequire": 1
