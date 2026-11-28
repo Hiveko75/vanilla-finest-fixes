@@ -770,7 +770,18 @@
         "With Enchanted Fishing Line installed, the line starts at the rod's tip as the pose has it.": "tnm.253",
         "With Not Enough Animations installed, its rowing and horse-riding animations are switched off while this mod's are on: this mod's are the ones shown.": "tnm.254",
         "With a gun in hand the arms are left to TACZ as when carrying; while aiming the torso and the head are too.": "tnm.255",
-        "With the right thing in hand and the right thing under the crosshair, the hand is already held out; the click only finishes the move.": "tnm.256"
+        "With the right thing in hand and the right thing under the crosshair, the hand is already held out; the click only finishes the move.": "tnm.256",
+        "Players": "tnm.257",
+        "Animals": "tnm.258",
+        "Monsters": "tnm.259",
+        "Feeding": "tnm.260",
+        "Milking": "tnm.261",
+        "Shearing": "tnm.262",
+        "Helmet": "tnm.263",
+        "Chestplate": "tnm.264",
+        "Accessories": "tnm.265",
+        "Mining": "tnm.266",
+        "Debug": "tnm.267"
       }
     },
     "puzzleslib_config": {
