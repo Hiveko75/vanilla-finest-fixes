@@ -56,9 +56,9 @@ public final class ModuleCheck {
         String expected = spec().getProperty(key);
         Optional<ModContainer> mod = FabricLoader.getInstance().getModContainer(modId(key));
         if (expected == null || mod.isEmpty()) return false;
-        String found = numberPart(mod.get().getMetadata().getVersion().getFriendlyString());
+        String found = plain(numberPart(mod.get().getMetadata().getVersion().getFriendlyString()));
         for (String pattern : expected.split(",")) {
-            pattern = pattern.trim();
+            pattern = plain(pattern.trim());
             if (pattern.isEmpty()) continue;
             boolean ok = pattern.endsWith(".*")
                     ? found.startsWith(pattern.substring(0, pattern.length() - 1))
@@ -86,6 +86,19 @@ public final class ModuleCheck {
         return FabricLoader.getInstance().getModContainer(modId)
                 .map(c -> c.getMetadata().getName())
                 .orElse(modId);
+    }
+
+    /**
+     * The version without leading zeros in its parts ("4.6" for "4.06"): Fabric shows Extreme Sound Muffler's
+     * "4.06" as "4.6", so both spellings must match.
+     */
+    static String plain(String version) {
+        StringBuilder out = new StringBuilder();
+        for (String part : version.split("\\.", -1)) {
+            if (out.length() > 0) out.append('.');
+            out.append(part.matches("\\d+") ? part.replaceFirst("^0+(?=\\d)", "") : part);
+        }
+        return out.toString();
     }
 
     static String numberPart(String version) {
