@@ -55,7 +55,8 @@ when its mod has another version.
 - **Gnetum 4.6.5 (all versions):** its page in Video Settings follows the current language: the HUD
   element names and their tooltips no longer stay in the language the game started with, and the page
   names "General" / "Elements" and the "3 passes" value become translatable. Mods' elements show their
-  name without "[Mod]" on the button; the mod's name is at the top of the tooltip.
+  name without "[Mod]" on the button; the mod's name is at the top of the tooltip. Mods' elements can have
+  tooltips too (`gnetum.config.element.<mod>.<element>.tooltip`).
 - **Voxy (26.2, 26.3):** the game stays on Vulkan with Voxy installed and Voxy is switched off for that
   session. Shader packs' distant-terrain shaders compile again when the pack uses a value Iris does not
   provide on this Minecraft version (Complementary r5.10 in the End on 26.3: `inIceCaves`); such values

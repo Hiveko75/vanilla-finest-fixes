@@ -38,7 +38,7 @@ public final class GnetumTexts {
 
     /** The element's tooltip in the current language, or null. */
     public static String tooltip(String id) {
-        return Language.getInstance().getOrDefault("gnetum.config.element." + id + ".tooltip", null);
+        return Language.getInstance().getOrDefault("gnetum.config.element." + id.replace(':', '.') + ".tooltip", null);
     }
 
     /** A page name or value text of ours ({@code vanilla-finest-fixes.gnetum.<name>}), or Gnetum's English. */
