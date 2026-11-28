@@ -15,11 +15,25 @@ import net.minecraft.network.chat.Component;
 public final class GnetumTexts {
     private GnetumTexts() {}
 
-    /** The element's name in the current language; Gnetum's own English name made from the id if there is none. */
+    /**
+     * The element's name in the current language, for its button: without the mod's name (that is in the
+     * tooltip, {@link #tooltipName}); Gnetum's English name made from the id if there is none.
+     */
     public static Component name(String id) {
         if (id.equals("_unknown_")) return Component.translatable("gnetum.config.unknown_element");
         if (id.equals("_unknown_listeners_")) return Component.translatable("gnetum.config.unknown_listeners");
         return Component.translatableWithFallback("gnetum.config.element." + id.replace(':', '.'), englishName(id));
+    }
+
+    /** The name at the top of the element's tooltip: "[Atmospherics] Biome Debug Overlay" for a mod's element. */
+    public static String tooltipName(String id) {
+        String name = name(id).getString();
+        int colon = id.indexOf(':');
+        return colon < 0 ? name : "[" + modName(id.substring(0, colon)) + "] " + name;
+    }
+
+    private static String modName(String namespace) {
+        return FabricLoader.getInstance().getModContainer(namespace).map(c -> c.getMetadata().getName()).orElse(namespace);
     }
 
     /** The element's tooltip in the current language, or null. */
@@ -35,7 +49,7 @@ public final class GnetumTexts {
     /**
      * Gnetum's name for an element without a translation (its {@code Beautifier}): "misc_overlays" →
      * "Misc Overlays" (words of up to two letters and "and" stay as they are), "simple_music_control:info_overlay"
-     * → "[Simple Music Control] Info Overlay" (the mod's name when it is installed, else its id).
+     * → "Info Overlay" (Gnetum adds "[Simple Music Control] "; here the mod's name is only in the tooltip).
      */
     static String englishName(String id) {
         int colon = id.indexOf(':');
@@ -48,14 +62,11 @@ public final class GnetumTexts {
             }
             return out.toString();
         }
-        String namespace = id.substring(0, colon);
         String path = id.substring(colon + 1);
-        String mod = FabricLoader.getInstance().getModContainer(namespace)
-                .map(c -> c.getMetadata().getName()).orElse(namespace);
         if (!path.isEmpty()) path = Character.toUpperCase(path.charAt(0)) + path.substring(1);
         for (int i = path.indexOf('_'); i >= 0 && i + 1 < path.length(); i = path.indexOf('_')) {
             path = path.substring(0, i) + " " + Character.toUpperCase(path.charAt(i + 1)) + path.substring(i + 2);
         }
-        return "[" + mod + "] " + path;
+        return path;
     }
 }

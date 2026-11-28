@@ -55,7 +55,7 @@ public abstract class GnetumSodiumPageMixin {
 
     @ModifyVariable(method = "lambda$elementTooltip$0", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private static String vanillaFinest$tooltipName(String name, @Local(argsOnly = true, ordinal = 1) String id) {
-        return GnetumTexts.name(id).getString();
+        return GnetumTexts.tooltipName(id);
     }
 
     @ModifyVariable(method = "lambda$elementTooltip$0", at = @At("HEAD"), argsOnly = true)
