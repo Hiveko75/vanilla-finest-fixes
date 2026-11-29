@@ -9,6 +9,7 @@
     "iris.LevelExtractorMixin",
     "iris.GlintTexturesMixin",
     "iris.IrisLanguageMixin",
+    "iris.ShaderMenuTextsMixin",
     "voxy.MinecraftDeviceMixin",
     "voxy.VoxyClientMixin",
     "elytratrails.TrailManagerMixin",

@@ -57,6 +57,13 @@ The hard-coded texts module is not version-checked: it only touches texts that m
   Iris texts were always overwritten (in Hungarian, Iris's own "Be-" / "Ki-" stayed on every shader
   on/off button). When the texts are finished, Iris's language files are read once more in the normal
   order, Iris's own first and resource packs on top. Only Iris's own texts are affected.
+- **Shader menu texts from resource packs (26.3, Iris 1.11).** A shader pack's settings menu is
+  translated by the language files inside the pack, and a pack without one for the game's language
+  shows English (Complementary only has English). A resource pack can now supply the missing texts:
+  `assets/vanilla-finest-fixes/shader_lang/index.json` lists which shader pack names (regular
+  expressions) use which folder, and `shader_lang/<folder>/<language>.lang` holds the texts in the
+  shader's own file format. The shader pack is never opened, copied or changed; Iris is only handed
+  the texts when it asks for them, and a text the shader pack has itself always wins.
 
 ## Better Clouds module (needs Better Clouds and Fabric API)
 

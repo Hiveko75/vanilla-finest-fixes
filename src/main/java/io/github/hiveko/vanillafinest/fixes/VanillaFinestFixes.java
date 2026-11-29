@@ -61,6 +61,10 @@ public class VanillaFinestFixes implements ClientModInitializer {
                 LOGGER.info("Iris language fix is off: made for {}, found {}",
                         ModuleCheck.expectedText("iris.lang"), ModuleCheck.installedVersion("iris"));
             }
+            if (ModuleCheck.inThisVersion("iris.menutexts") && !ModuleCheck.matches("iris.menutexts")) {
+                LOGGER.info("Shader menu texts from resource packs are off: made for {}, found {}",
+                        ModuleCheck.expectedText("iris.menutexts"), ModuleCheck.installedVersion("iris"));
+            }
         }
 
         if (check("Better Clouds", "betterclouds")) {

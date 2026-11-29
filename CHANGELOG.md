@@ -15,6 +15,10 @@ when its mod has another version.
   1.11.7 ("Close the existing render pass") is fixed, and resource packs can translate Iris's own texts
   again (Iris 1.11.7 copied its language file over them once per mod, so its Hungarian "Be-" / "Ki-"
   always won).
+- **Shader menu texts from resource packs** (26.3, Iris 1.11): a resource pack can translate the settings
+  menu of a shader pack that has no file for the game's language (Complementary), without touching the
+  shader pack: `assets/vanilla-finest-fixes/shader_lang/index.json` and `<folder>/<language>.lang`. The
+  shader pack's own texts win where it has them.
 - **Better Clouds (all versions):** toggle key (F9 in the packs), the "Mellow (auto)" preset is chosen
   automatically while a Mellow shader pack is on, and clouds are hidden behind Voxy's distant terrain
   (26.2: Better Clouds 1.14 compared its clouds with Voxy's depth on the wrong scale, and with a placeholder
