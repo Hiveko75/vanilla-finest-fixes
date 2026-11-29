@@ -7,18 +7,9 @@
     "voxy.IrisShaderPatchMixin",
     "voxy.IrisVoxyRenderPipelineDataMixin",
     "eso.TooltipRenderHelperMixin",
-    "texts.HardcodedTextsMixin",
     "weather.OptionsWeatherRadiusMixin",
     "immersivestorms.SandstormParticlesMixin",
-    "gnetum.GnetumSodiumPageMixin",
-    "flashback.FlashbackIconBarMixin",
-    "editors.EditorLanguageMixin",
-    "esm.EsmSliderMixin",
-    "datapacktexts.DisplayInfoMixin",
-    "datapacktexts.SystemChatPacketMixin",
-    "datapacktexts.ActionBarPacketMixin",
-    "datapacktexts.TitlePacketMixin",
-    "datapacktexts.SubtitlePacketMixin"
+    "flashback.FlashbackIconBarMixin"
   ],
   "injectors": {
     "defaultRequire": 1

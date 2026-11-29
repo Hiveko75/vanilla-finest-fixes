@@ -4,8 +4,11 @@ Client-side fixes and small tweaks for the mods in the Vanilla Finest modpacks, 
 fix is bound to the mod versions the packs ship, so this mod changes with the packs. It replaces Better
 Clouds Toggle, Iris Glint Fix, Voxy Disabler on Vulkan and Particle Transparency Fix.
 
-The players' side of the packs (folders, and later the setup screen) is a separate mod,
-[Vanilla Finest Helper](https://github.com/Hiveko75/vanilla-finest-helper).
+The players' side of the packs (folders and the setup screen) is a separate mod,
+[Vanilla Finest Helper](https://github.com/Hiveko75/vanilla-finest-helper). Everything about translations
+(texts made translatable, shader menu texts, the Hungarian resource packs) is in
+[Vanilla Finest Translations](https://github.com/Hiveko75/vanilla-finest-translations); only English
+corrections stay here (the baby chicken's hurt subtitle, "Chick hurts").
 
 Each module only runs when the mod it works with is installed, **in a version the module was made
 for**. Without that mod, or with another version of it, the module does nothing and the game starts
@@ -21,21 +24,19 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1), Gnetum (4.6.5) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
 - ImageIO isn't tied to a mod and is always on.
 
-| Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser | Gnetum |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1 | – (own port) | 4.6.5 |
-| 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 | 4.6.5 |
-| 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 | 4.6.5 |
-| 1.21.11 | 1.10.x | – | 1.13.x | – | 1.4.9 | 1.0.5 | – | – | 2.6.1 | 4.6.5 |
-| 1.21.1 | 1.8.x | – | 1.13.x | – | 1.4.7.5 | 1.0.5 | – | – | – (own port) | 4.6.5 |
-
-The hard-coded texts module is not version-checked: it only touches texts that match its list exactly.
+| Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser |
+|---|---|---|---|---|---|---|---|---|---|
+| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1 | – (own port) |
+| 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 |
+| 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 |
+| 1.21.11 | 1.10.x | – | 1.13.x | – | 1.4.9 | 1.0.5 | – | – | 2.6.1 |
+| 1.21.1 | 1.8.x | – | 1.13.x | – | 1.4.7.5 | 1.0.5 | – | – | – (own port) |
 
 ## Iris module (needs Iris)
 
@@ -52,18 +53,6 @@ The hard-coded texts module is not version-checked: it only touches texts that m
   ([IrisShaders/Iris#3390](https://github.com/IrisShaders/Iris/issues/3390)). The glint textures
   are now loaded at the start of every frame, before any render pass. Older Iris versions don't
   look the texture up there, so they don't need it.
-- **Resource packs can translate Iris again (26.3, Iris 1.11.7).** Iris copies its own language file
-  into Minecraft's texts again each time the next mod's language file is read, so a resource pack's
-  Iris texts were always overwritten (in Hungarian, Iris's own "Be-" / "Ki-" stayed on every shader
-  on/off button). When the texts are finished, Iris's language files are read once more in the normal
-  order, Iris's own first and resource packs on top. Only Iris's own texts are affected.
-- **Shader menu texts from resource packs (26.3, Iris 1.11).** A shader pack's settings menu is
-  translated by the language files inside the pack, and a pack without one for the game's language
-  shows English (Complementary only has English). A resource pack can now supply the missing texts:
-  `assets/vanilla-finest-fixes/shader_lang/index.json` lists which shader pack names (regular
-  expressions) use which folder, and `shader_lang/<folder>/<language>.lang` holds the texts in the
-  shader's own file format. The shader pack is never opened, copied or changed; Iris is only handed
-  the texts when it asks for them, and a text the shader pack has itself always wins.
 
 ## Better Clouds module (needs Better Clouds and Fabric API)
 
@@ -153,59 +142,6 @@ asked for that Voxy left out, plus a short list of known ones like `inIceCaves`,
 uses it and declares it nowhere, so a shader that already compiles is never changed. The log names
 the uniforms once ("Voxy shader fix: …").
 
-## Hard-coded texts module (26.3)
-
-Some mods write their texts straight into their code instead of a language file, so no resource pack can
-translate them and English players sometimes see raw option ids. This module makes them normal texts:
-when one of the listed classes loads and its mod is installed, each listed text the class uses is looked
-up under a `vanilla-finest-fixes.<mod>.<name>` key, with the mod's own text as the fallback. The English
-is in this mod's `en_us.json` (readable names where the mod showed ids); other languages come from
-resource packs (the Hungarian Translations pack has them).
-
-- **Screenshot Gallery 2.1:** the gallery, its menus, messages and settings screen.
-- **Better Advancements 0.6:** the settings screen (it showed ids like `defaultUncompletedIconColor`),
-  the tooltips and the criteria detail explanation.
-- **Head Tracker 0.5:** the compass letters N, E, S, W on the locator bar.
-- **Cloth Config:** "Value: %d" on sliders and the "Search..." field.
-- **Better Happy Ghast Controls 1.0.6:** its whole settings screen (profiles, speeds, toggles, server
-  settings, the delete dialog).
-- **Debugify 26.3:** the bug titles on its settings screen (Debugify keeps them in its code; the explanations
-  under them were already translatable).
-- **SpectreLib 0.23 (inside Cherished Worlds):** the values of an option with fixed choices (NONE,
-  FAVORITED, ALL) and the "Allowed Values:" line in its tooltip. Option names and descriptions are normal
-  texts (`<key>.name`, `<key>.description`), which the Hungarian pack fills in.
-- **macOS Input Fixes 1.16:** its eight options on the Mouse Settings screen (names, tooltips, ON/OFF).
-- **Key Overlay (26.3):** its whole settings screen (12 texts).
-- **Mouse Tweaks 2.31:** its whole settings screen, with the value names (17 texts).
-- **Network Protocol Disconnect 2.0.0:** its settings screen (5 texts; the title is the mod's name).
-- **Toggle Nametags 2.7.9:** its settings screen (options with their values, Yes/No, the Essential note,
-  the back buttons) and its chat messages. Its key binding names are already translation keys (the English
-  labels), which the Hungarian pack fills in.
-- **EMF Compat Core 2.4.0:** its settings screen and the options its addons put there (Core, Not Enough
-  Animations: names, value descriptions, On/Off), looked up when the screen draws them.
-- **MiniHUD 0.41:** the world time line when `dateFormatMinecraft` is the packs' "Day {DAY_1}" (or
-  MiniHUD's own default), so each language can write the day its own way ("{DAY_1}. nap"). A format the
-  player typed in stays as it is.
-- **Axiom 6.1:** its chat messages (33): the three tips on joining a world, the server permission and
-  restriction notices, blueprint and schematic messages, "Pasted entity". The "[Axiom]" prefix stays.
-
-The list is `platform/mc26.3/resources/vanilla-finest-fixes.texts.json`; `mixin.texts.HardcodedTextsMixin`
-lists the same classes. Texts not in the list are not touched, and when a mod update changes a text, that
-text simply stays in the mod's words. A text built from values ("Delete 3 screenshots?") is listed with
-`%s` and keeps its values in the translation (`%1$s` lets a translation leave out the English plural "s").
-
-## Data pack texts module (26.3)
-
-Many data packs write their advancement titles and descriptions, and some chat or action bar messages, as plain
-English text instead of a translation key, so no resource pack can translate them and changing the data packs
-would mean editing other people's work. This module looks at those texts as the game receives them
-(`DisplayInfo.title()/description()`, the system chat, action bar, title and subtitle packets): each plain part
-is looked up under `vanilla-finest-fixes.dp.<the exact English text>`, and when the current language has that
-key, the part becomes a translatable text with the English as its fallback, keeping its colour. Without a
-translation nothing changes, so English is untouched. The keys are written with the English text itself, e.g.
-`"vanilla-finest-fixes.dp.Angry Bee": "Dühös méh"` (Hungarian Translations has them in
-`assets/vanilla_finest/lang/hu_hu.json`). The mixins are in the optional list (`mixin.datapacktexts`).
-
 ## Enchanted's Sodium Options module (1.4.1 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
 Enchanted's Sodium Options draws its option tooltips itself, in its own box beside the option list. This
@@ -231,31 +167,6 @@ Sandstorm grains are much smaller: Immersive Storms spawns them at dust size 10,
 pixel (1/16 block) across; grains grow to 2 and 3×4 pixels as they age, as in Immersive Storms. Ambient wind
 particles are unchanged.
 
-## Extreme Sound Muffler module (needs Extreme Sound Muffler 4.06; 26.3)
-
-The Blocks list shows block names in the game's language. ESM names each block once, when it first fills its
-block cache, and saves that cache, so the names stayed in the language of that first start (English on a new
-instance). The module maps such an English name back to the block (from the en_us language files) and shows
-the current language's name. Only the shown text changes; ESM's saved names and muffled blocks stay as they are.
-Searching still matches ESM's saved (English) names.
-
-## Gnetum module (needs Gnetum 4.6.5; all versions)
-
-Gnetum's page in Sodium's Video Settings (*Gnetum*: General, Elements) follows the current language. Gnetum
-builds the page once, when the game has loaded, and turns its HUD element names and their tooltips into
-plain text at that moment, so a language picked later (the setup screen adds the computer's language on a
-first start) or a resource pack added later only reached them after a restart. Now:
-
-- the element names use Gnetum's own keys (`gnetum.config.element.<id>`, ":" written as "."), looked up each
-  time they are drawn, with Gnetum's English name made from the id as the fallback;
-- their tooltips use `gnetum.config.element.<id>.tooltip` the same way, also when a tooltip only exists in
-  the current language;
-- the page names "General" and "Elements" and the "3 passes" value of *Number of Passes*, which are
-  English in Gnetum's code, are `vanilla-finest-fixes.gnetum.page.general`, `.page.elements` and
-  `.passes` ("%s passes"), so resource packs can translate them.
-
-The Hungarian Translations pack has all of them.
-
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
 Weather Effect Radius (Video Settings, also on Sodium's page) goes up to **15** instead of Minecraft's 10.
@@ -268,11 +179,11 @@ range, which is raised too (only those versions, `sodium.weather`). 1.21.1 has n
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, hard-coded texts, Enchanted's Sodium Options, Immersive Storms, Weather, Gnetum |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather, Gnetum |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather, Gnetum |
-| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather, Gnetum |
-| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO, Gnetum |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
+| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
+| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO |
 
 The mod declares that it provides `better-clouds-toggle`, `iris-glint-fix`,
 `voxy-disabler-on-vulkan` and `particle-transparency-fix` (as far as that version contains them), so Fabric refuses to load it
@@ -285,16 +196,10 @@ together with the old separate mods.
   (`MixinPlugin` with `ModuleCheck`: mixins in `mixin.iris` need Iris, `mixin.voxy` Voxy,
   `mixin.elytratrails` Elytra Contrails, `mixin.touchnmotion` Touch'n Motion, `mixin.atmospherics`
   Atmospherics, `mixin.eso` Enchanted's Sodium Options, `mixin.headbrowser` Head Browser,
-  `mixin.gnetum` Gnetum and `mixin.betterclouds` Better Clouds (26.2 only; these three targeted by
+  and `mixin.betterclouds` Better Clouds (26.2 only; these two targeted by
   class name), each in a listed version). Elytra Contrails and
   Enchanted's Sodium Options are only needed at compile time (`compileOnly`, from Modrinth's Maven);
   Touch'n Motion is targeted by class name.
-- Hard-coded texts: `HardcodedTextsMixin` is empty and only applied to listed classes whose mod is
-  installed; `MixinPlugin.postApply` hands the class to `TextPatcher`, which puts a call to `Texts`
-  after each listed text constant (`Texts.tr`) and string concatenation (`Texts.concat`), and, where a
-  group says so, before `Component.literal` (`literal`), after reading a static text array (`arrays`) or
-  after listed methods that return a text (`calls`, MiniHUD's `ConfigString.getStringValue`).
-  Priority 2000, so code other mods' mixins put into a class (Head Tracker in `LocatorBar`) is there.
 - Elytra Contrails: `TrailSkip` (src/) is shared by every version; the full mixin and the player
   model skip are in `modules/elytratrails-model/` (1.21.11 and 26.x), and 1.21.1 has a smaller
   mixin in `platform/mc1.21.1/`.
@@ -306,11 +211,6 @@ together with the old separate mods.
   layer further out (priority 2000), creates the Vulkan device after Voxy's refusal and skips
   `VoxyClient.initVoxyClient()` on Vulkan. Real Vulkan failures are passed on, so Minecraft's normal
   fallback still works.
-- Gnetum: `GnetumSodiumPageMixin` (optional configuration) changes `SodiumEntrypoint`: the two
-  `OptionPageBuilder.setName` calls and the "passes" formatter lambda get translatable texts, the element's
-  `EnumOptionBuilder.setName` gets `GnetumTexts.name(id)` (the map entry's key, via MixinExtras `@Local`),
-  and the tooltip lambda's name, "has tooltip" flag and tooltip text are replaced at its start. No target
-  names a Minecraft class, so the same mixin works on 1.21.x, where Loom remaps in place.
 - Voxy shader uniforms: `IrisShaderPatch.getUniformList()` is captured when Voxy builds the uniform
   block; `IrisVoxyRenderPipelineData.opaqueFragPatch()` / `translucentFragPatch()` get the missing
   declarations in front (`MissingUniforms`). Both mixins are in the non-required configuration

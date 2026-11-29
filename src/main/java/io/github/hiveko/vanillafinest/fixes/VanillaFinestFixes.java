@@ -30,9 +30,8 @@ import org.slf4j.LoggerFactory;
  *       reading textures through ImageIO no longer create a temp file per image on the render thread.</li>
  *   <li><b>Voxy</b> (voxy/, 26.2 and 26.3): lets the game stay on Vulkan with Voxy installed and
  *       switches Voxy off for that session. Mixins only.</li>
- *   <li><b>Gnetum</b> (gnetum/, all versions): Gnetum's page in Video Settings follows the current
- *       language (element names, tooltips, page names, passes). Mixin only.</li>
  * </ul>
+ * Everything about translations (texts made translatable, the Hungarian packs) is in Vanilla Finest Translations.
  */
 public class VanillaFinestFixes implements ClientModInitializer {
     public static final String MOD_ID = "vanilla-finest-fixes";
@@ -56,14 +55,6 @@ public class VanillaFinestFixes implements ClientModInitializer {
                 }
             } else {
                 LOGGER.info("Iris module active");
-            }
-            if (ModuleCheck.inThisVersion("iris.lang") && !ModuleCheck.matches("iris.lang")) {
-                LOGGER.info("Iris language fix is off: made for {}, found {}",
-                        ModuleCheck.expectedText("iris.lang"), ModuleCheck.installedVersion("iris"));
-            }
-            if (ModuleCheck.inThisVersion("iris.menutexts") && !ModuleCheck.matches("iris.menutexts")) {
-                LOGGER.info("Shader menu texts from resource packs are off: made for {}, found {}",
-                        ModuleCheck.expectedText("iris.menutexts"), ModuleCheck.installedVersion("iris"));
             }
         }
 
@@ -102,10 +93,6 @@ public class VanillaFinestFixes implements ClientModInitializer {
 
         if (check("Enchanted's Sodium Options", "enchanteds_sodium_options")) {
             LOGGER.info("Enchanted's Sodium Options module active (its tooltips are drawn as normal tooltips)");
-        }
-
-        if (check("Gnetum", "gnetum")) {
-            LOGGER.info("Gnetum module active (its page in Video Settings follows the current language)");
         }
 
     }

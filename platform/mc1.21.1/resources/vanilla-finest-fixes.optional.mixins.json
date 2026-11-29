@@ -4,7 +4,6 @@
   "plugin": "io.github.hiveko.vanillafinest.fixes.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "gnetum.GnetumSodiumPageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

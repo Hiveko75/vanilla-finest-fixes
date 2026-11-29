@@ -12,7 +12,6 @@
     "headbrowser.HeadBrowserConfigMixin",
     "weather.OptionsWeatherRadiusMixin",
     "weather.SodiumWeatherRangeMixin",
-    "gnetum.GnetumSodiumPageMixin",
     "betterclouds.VoxyCloudDepthRangeMixin",
     "betterclouds.VoxyCloudProjectionMixin",
     "betterclouds.PresetListMixin",

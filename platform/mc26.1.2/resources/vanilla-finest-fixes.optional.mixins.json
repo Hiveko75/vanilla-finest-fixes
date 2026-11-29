@@ -9,8 +9,7 @@
     "headbrowser.BrowseScreenMixin",
     "headbrowser.HeadBrowserConfigMixin",
     "weather.OptionsWeatherRadiusMixin",
-    "weather.SodiumWeatherRangeMixin",
-    "gnetum.GnetumSodiumPageMixin"
+    "weather.SodiumWeatherRangeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
