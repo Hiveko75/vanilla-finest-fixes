@@ -60,7 +60,8 @@ public final class ModuleCheck {
         for (String pattern : expected.split(",")) {
             pattern = plain(pattern.trim());
             if (pattern.isEmpty()) continue;
-            boolean ok = pattern.endsWith(".*")
+            boolean ok = pattern.equals("*") // any version: modules that only change shown text and check what they find
+                    || pattern.endsWith(".*")
                     ? found.startsWith(pattern.substring(0, pattern.length() - 1))
                     : found.equals(pattern);
             if (ok) return true;
@@ -71,6 +72,7 @@ public final class ModuleCheck {
     /** "Elytra Contrails 1.6.10" style text of the versions a module was made for. */
     public static String expectedText(String key) {
         String expected = spec().getProperty(key, "?");
+        if (expected.trim().equals("*")) return modName(modId(key)) + " (any version)";
         return modName(modId(key)) + " " + expected.replace(".*", ".x").replace(",", " or").trim();
     }
 

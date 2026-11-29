@@ -14,8 +14,7 @@
     "voxy.VoxyClientMixin",
     "elytratrails.TrailManagerMixin",
     "touchnmotion.ShoulderCameraMixin",
-    "atmospherics.QuadParticleFeatureRendererMixin",
-    "esm.EsmSliderMixin"
+    "atmospherics.QuadParticleFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

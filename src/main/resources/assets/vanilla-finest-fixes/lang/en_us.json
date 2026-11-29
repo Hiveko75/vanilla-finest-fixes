@@ -996,5 +996,6 @@
   "vanilla-finest-fixes.esm.sound.ambientsounds.wind.howling-wind": "Wind, howling",
   "vanilla-finest-fixes.esm.sound.ambientsounds.wind.light-wind": "Wind, light",
   "vanilla-finest-fixes.esm.sound.ambientsounds.wind.mesa": "Wind, badlands",
-  "vanilla-finest-fixes.esm.sound.ambientsounds.wind.wind-in-leaves": "Wind in the leaves"
+  "vanilla-finest-fixes.esm.sound.ambientsounds.wind.wind-in-leaves": "Wind in the leaves",
+  "subtitles.entity.baby_chicken.hurt": "Chick hurts"
 }

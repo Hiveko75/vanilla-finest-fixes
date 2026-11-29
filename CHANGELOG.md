@@ -52,6 +52,10 @@ when its mod has another version.
   subtitle (also AmbientSounds' birds, crickets, wind…). Other sounds keep their id. (ESM writes the ids
   the other way round, "block.piston.contract:minecraft"; both orders are read. Fabric shows ESM's version "4.06"
   as "4.6"; the version check now ignores leading zeros, so the module really runs.)
+  It now runs with any Extreme Sound Muffler version: it only renames a list row after the row is made, sits in
+  the optional mixin list and leaves the rows alone when ESM's row class is missing or changed. The baby chicken's
+  hurt sound gets its subtitle ("Chick hurts"): vanilla's sound asks for `subtitles.entity.baby_chicken.hurt`,
+  but the game only has a text for `…hurts`, so the subtitle and the muffler showed the key.
 - **Immersive Storms 1.8.0 (26.3):** sandstorm grains are much smaller (dust size 2.2 instead of the
   largest, 4): a fresh grain is about one block pixel across.
 - **Weather (26.3, 26.2, 26.1.2, 1.21.11):** Weather Effect Radius goes up to 15 (Minecraft: 10), also on
