@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (not released yet)
+## 1.0.1
 
 - **Data pack texts translatable (26.3):** advancement titles and descriptions, and chat, action bar and title
   messages that a data pack writes as plain English can be translated by a resource pack: each plain part is
