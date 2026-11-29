@@ -2,6 +2,12 @@
 
 ## 1.0.1 (not released yet)
 
+- **Data pack texts translatable (26.3):** advancement titles and descriptions, and chat, action bar and title
+  messages that a data pack writes as plain English can be translated by a resource pack: each plain part is
+  looked up under `vanilla-finest-fixes.dp.<the English text>` and keeps its colour; without a translation the
+  English stays. Hungarian Translations uses it for All Mob Heads (about 830 head names, collections and drop
+  chances), the info tabs of Mini Blocks, Almost Double Shulker Shells, Players Drop Heads and Wandering Trader
+  Microblocks, and Microblocks' "Interact again to see custom trades".
 - **Axiom's chat messages are translatable (26.3):** the tips shown on joining a world ("Tip: Access the
   Axiom config by running /axiomconfig" and the two key tips), the server permission and restriction
   notices, and the blueprint, schematic and entity paste messages (33 texts). Axiom writes them into its

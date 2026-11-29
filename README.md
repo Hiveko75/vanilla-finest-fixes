@@ -194,6 +194,18 @@ lists the same classes. Texts not in the list are not touched, and when a mod up
 text simply stays in the mod's words. A text built from values ("Delete 3 screenshots?") is listed with
 `%s` and keeps its values in the translation (`%1$s` lets a translation leave out the English plural "s").
 
+## Data pack texts module (26.3)
+
+Many data packs write their advancement titles and descriptions, and some chat or action bar messages, as plain
+English text instead of a translation key, so no resource pack can translate them and changing the data packs
+would mean editing other people's work. This module looks at those texts as the game receives them
+(`DisplayInfo.title()/description()`, the system chat, action bar, title and subtitle packets): each plain part
+is looked up under `vanilla-finest-fixes.dp.<the exact English text>`, and when the current language has that
+key, the part becomes a translatable text with the English as its fallback, keeping its colour. Without a
+translation nothing changes, so English is untouched. The keys are written with the English text itself, e.g.
+`"vanilla-finest-fixes.dp.Angry Bee": "Dühös méh"` (Hungarian Translations has them in
+`assets/vanilla_finest/lang/hu_hu.json`). The mixins are in the optional list (`mixin.datapacktexts`).
+
 ## Enchanted's Sodium Options module (1.4.1 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
 Enchanted's Sodium Options draws its option tooltips itself, in its own box beside the option list. This

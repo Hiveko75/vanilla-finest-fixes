@@ -13,7 +13,12 @@
     "gnetum.GnetumSodiumPageMixin",
     "flashback.FlashbackIconBarMixin",
     "editors.EditorLanguageMixin",
-    "esm.EsmSliderMixin"
+    "esm.EsmSliderMixin",
+    "datapacktexts.DisplayInfoMixin",
+    "datapacktexts.SystemChatPacketMixin",
+    "datapacktexts.ActionBarPacketMixin",
+    "datapacktexts.TitlePacketMixin",
+    "datapacktexts.SubtitlePacketMixin"
   ],
   "injectors": {
     "defaultRequire": 1
