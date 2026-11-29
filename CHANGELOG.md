@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (not released yet)
+
+- **Colours in Video Settings (English):** Particles "All" is green and Texture Filtering "None" is red, so the
+  best and the plainest choice stand out (`assets/minecraft/lang/en_us.json`; Hungarian Translations does the
+  same in Hungarian).
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
