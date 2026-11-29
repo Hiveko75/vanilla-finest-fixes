@@ -867,6 +867,59 @@
         "Hidden": "hidden",
         "Visible": "visible"
       }
+    },
+    "axiom": {
+      "mod": "axiom",
+      "classes": [
+        "com.moulberry.axiom.AxiomClient",
+        "com.moulberry.axiom.ClientEvents",
+        "com.moulberry.axiom.clipboard.Clipboard",
+        "com.moulberry.axiom.clipboard.Placement",
+        "com.moulberry.axiom.world_modification.Dispatcher",
+        "com.moulberry.axiom.displayentity.DisplayEntityManipulator",
+        "com.moulberry.axiom.marker.MarkerEntityManipulator",
+        "com.moulberry.axiom.editor.EditorUI",
+        "com.moulberry.axiom.editor.windows.BlueprintCreateWindow",
+        "com.moulberry.axiom.editor.windows.MainMenuBar",
+        "com.moulberry.axiom.editor.windows.clipboard.BlueprintBrowserWindow",
+        "com.moulberry.axiom.restrictions.ClientRestrictions",
+        "com.moulberry.axiom.tools.script_brush.ScriptBrushTool"
+      ],
+      "texts": {
+        "Tip: Access the Axiom config by running /axiomconfig": "tip_config",
+        "Tip: Access the Axiom context menu by holding [": "tip_context_menu",
+        "Tip: Access the Axiom Editor UI by pressing [": "tip_editor_ui",
+        "The Editor UI keybind has conflicts:": "editor_keybind_conflicts",
+        "Compressed size is >2GB": "compressed_too_big",
+        "Please update the server to Axiom 6.x+": "server_update",
+        "Server didn't send Axiom handshake": "no_handshake",
+        "Server might be running an outdated version of Axiom (5.x or earlier)": "server_outdated",
+        "The server has disallowed the use of the editor": "editor_disallowed",
+        "The server has disallowed switching to spectator, which is required for the Editor": "spectator_disallowed",
+        "The server has disallowed the use of blueprints": "blueprints_disallowed",
+        "Server hasn't given you permission to place blocks with Axiom": "no_place_permission",
+        "Server has disallowed saving blueprints": "blueprint_save_disallowed",
+        "Server has not given you permission to download blueprints": "no_blueprint_download",
+        "Failed to load blueprint: empty": "blueprint_empty",
+        "Unable to request blueprint since server is running a version with a different blueprint format. Please ensure both the client & server are running the most up-to-date versions of Axiom": "blueprint_request_format",
+        "Unable to upload blueprint since server is running a version with a different blueprint format. Please ensure both the client & server are running the most up-to-date versions of Axiom": "blueprint_upload_format",
+        "Pasted entity": "pasted_entity",
+        "You can use Ctrl+V to paste the entity": "paste_hint",
+        "Server doesn't support requesting marker nbt": "no_marker_nbt",
+        "Cancelled open file, aborting": "open_cancelled",
+        "Cancelled file save, aborting": "save_cancelled",
+        "Selection file contained unexpected data. Selection may be malformed": "selection_malformed",
+        "Unknown format": "unknown_format",
+        "Schematic appears to be empty :(": "schematic_empty",
+        "Loading Legacy1.12 schematic": "loading_legacy",
+        "Loading Litematic schematic": "loading_litematic",
+        "Server is using non-default permissions. Some features in Axiom may be unavailable or broken!": "nondefault_permissions",
+        "Server does not allow for noclip or fast movement. You might get lagged back!": "no_noclip",
+        "Server does not allow requesting block entity data. Some block entities might not be copyable!": "no_block_entity_data",
+        "Server does not allow requesting chunk data. Editing outside render distance will not work and some block entities might not be copyable!": "no_chunk_data",
+        "If you encounter any issues related to the above, please contact your server administrator": "contact_admin",
+        "The server has limited the maximum script brush size to 1000": "script_brush_limit"
+      }
     }
   }
 }

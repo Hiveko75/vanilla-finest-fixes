@@ -55,7 +55,21 @@ import org.spongepowered.asm.mixin.Mixin;
         "fuzs.puzzleslib.fabric.impl.client.config.FabricConfigurationScreen",
         // Multi Key Bindings 1.4 (the Visible / Hidden buttons in its key visibility edit mode)
         "us.kenny.core.MultiKeyBindingEntry",
-        "us.kenny.core.profile.KeyEntryVisibilityController"
+        "us.kenny.core.profile.KeyEntryVisibilityController",
+        // Axiom 6.1 (its chat messages: tips on joining, server permissions, file and blueprint notices)
+        "com.moulberry.axiom.AxiomClient",
+        "com.moulberry.axiom.ClientEvents",
+        "com.moulberry.axiom.clipboard.Clipboard",
+        "com.moulberry.axiom.clipboard.Placement",
+        "com.moulberry.axiom.world_modification.Dispatcher",
+        "com.moulberry.axiom.displayentity.DisplayEntityManipulator",
+        "com.moulberry.axiom.marker.MarkerEntityManipulator",
+        "com.moulberry.axiom.editor.EditorUI",
+        "com.moulberry.axiom.editor.windows.BlueprintCreateWindow",
+        "com.moulberry.axiom.editor.windows.MainMenuBar",
+        "com.moulberry.axiom.editor.windows.clipboard.BlueprintBrowserWindow",
+        "com.moulberry.axiom.restrictions.ClientRestrictions",
+        "com.moulberry.axiom.tools.script_brush.ScriptBrushTool"
 }, priority = 2000, remap = false)
 public abstract class HardcodedTextsMixin {
 }

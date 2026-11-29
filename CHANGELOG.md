@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (not released yet)
+
+- **Axiom's chat messages are translatable (26.3):** the tips shown on joining a world ("Tip: Access the
+  Axiom config by running /axiomconfig" and the two key tips), the server permission and restriction
+  notices, and the blueprint, schematic and entity paste messages (33 texts). Axiom writes them into its
+  code; the hard-coded texts module now looks them up as `vanilla-finest-fixes.axiom.*`.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
