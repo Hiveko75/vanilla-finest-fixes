@@ -45,11 +45,6 @@ when its mod has another version.
   Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
   numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
   only shows the key (greyed out, with a tooltip that says where the number comes from).
-- **LAN World Plug-n-Play 2.1 (26.3):** its World Options screen (pause menu) has a Data Packs button
-  next to Game Rules. It opens the world's data packs on the usual pack screen (Packed Packs' screen when
-  Packed Packs is installed); when you leave it with changes, the world loads its data packs again with
-  the new selection, as /datapack enable and disable would. Packs that need experimental features the
-  world does not have are left out.
 - **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
   pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
   loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.

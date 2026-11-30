@@ -15,8 +15,7 @@
     "skinshuffle.TitleScreenMixin",
     "skinshuffle.OpenCarouselButtonMixin",
     "skinshuffle.SkinPresetManagerMixin",
-    "skinshuffle.SkinCustomizationTabMixin",
-    "lanworld.WorldOptionsScreenNewMixin"
+    "skinshuffle.SkinCustomizationTabMixin"
   ],
   "injectors": {
     "defaultRequire": 1
