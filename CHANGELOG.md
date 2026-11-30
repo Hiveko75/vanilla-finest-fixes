@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2
 
 - **Skin Shuffle quick-change keys (26.3):** the key button on a skin's edit screen shows the key itself
   ("Quick Changer Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short). Skin Shuffle
