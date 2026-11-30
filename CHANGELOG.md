@@ -1,10 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
-  model, the head of the player in Skin Shuffle's preview follows the mouse again.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -41,6 +36,8 @@ when its mod has another version.
   showed the key.
 - **Immersive Storms 1.8.0 (26.3):** sandstorm grains are much smaller (dust size 2.2 instead of the
   largest, 4): a fresh grain is about one block pixel across.
+- **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
+  model, the head of the player in Skin Shuffle's preview follows the mouse again.
 - **Weather (26.3, 26.2, 26.1.2, 1.21.11):** Weather Effect Radius goes up to 15 (Minecraft: 10), also on
   Sodium's video settings page.
 - **Head Browser 2.6.x (26.2, 26.1.2, 1.21.11):** only in creative while in a world: taking heads (Head
