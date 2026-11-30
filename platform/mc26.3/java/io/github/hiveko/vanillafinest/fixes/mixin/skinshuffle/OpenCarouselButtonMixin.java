@@ -9,13 +9,13 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * Stands the player of Skin Shuffle's button preview (title screen, pause menu) closer to the button.
  * Skin Shuffle draws the player in a box that ends 5 pixels above the button, and the player's feet are
  * well above the bottom of that box, so there were about 13 pixels of air between feet and button. The box
- * is drawn {@value #LOWER} pixels lower, which leaves the 4 pixels the menu has between its rows of
- * buttons. Skin Shuffle is targeted by name; if its code changes, nothing happens.
+ * is drawn {@value #LOWER} pixels lower, which puts the soles of the feet level with the bottom edge of the
+ * row above the button's own row (the icon row on the title screen), about 5 pixels above the button. Skin Shuffle is targeted by name; if its code changes, nothing happens.
  */
 @Pseudo
 @Mixin(targets = "dev.imb11.skinshuffle.client.gui.widgets.OpenCarouselButton", remap = false)
 public abstract class OpenCarouselButtonMixin {
-    private static final int LOWER = 9;
+    private static final int LOWER = 8;
     private static final String PREVIEW =
             "Ldev/imb11/skinshuffle/client/gui/renderer/SkinPreviewRenderer;renderSkinPreview("
                     + "Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ldev/imb11/skinshuffle/client/preset/SkinPreset;"

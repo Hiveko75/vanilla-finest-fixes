@@ -183,8 +183,8 @@ inventory.
 On the title screen, Skin Shuffle's button (and the preview standing on it) is moved onto the same line as
 the bottom row of buttons (Options, Quit Game). Skin Shuffle puts it where that row normally is; in the
 packs the row sits lower because of the row of icon buttons above it. The player of the button preview
-(title screen and pause menu) stands 9 pixels lower, so the gap between its feet and the button is the
-same 4 pixels as between the menu's rows.
+(title screen and pause menu) stands 8 pixels lower, so its feet are level with the bottom edge of the
+row of buttons above.
 
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
