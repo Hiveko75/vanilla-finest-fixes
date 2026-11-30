@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1
+
+- **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the
+  bottom row of buttons, and the preview player stands closer to the button (title screen and pause menu).
+- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
+  "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
+  Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
+  numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
+  only shows the key (greyed out, with a tooltip that says where the number comes from).
+- **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
+  pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
+  loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -37,17 +50,7 @@ when its mod has another version.
 - **Immersive Storms 1.8.0 (26.3):** sandstorm grains are much smaller (dust size 2.2 instead of the
   largest, 4): a fresh grain is about one block pixel across.
 - **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
-  model, the head of the player in Skin Shuffle's preview follows the mouse again, and the preview no
-  longer shivers. On the title screen its button is level with the bottom row of buttons, and the preview
-  player stands closer to the button (title screen and pause menu).
-- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
-  "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
-  Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
-  numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
-  only shows the key (greyed out, with a tooltip that says where the number comes from).
-- **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
-  pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
-  loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.
+  model, the head of the player in Skin Shuffle's preview follows the mouse again.
 - **Weather (26.3, 26.2, 26.1.2, 1.21.11):** Weather Effect Radius goes up to 15 (Minecraft: 10), also on
   Sodium's video settings page.
 - **Head Browser 2.6.x (26.2, 26.1.2, 1.21.11):** only in creative while in a world: taking heads (Head
@@ -58,6 +61,6 @@ when its mod has another version.
   are set to 0, the pack's own default, and shaders that already compile are not changed.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
-The translation modules that earlier 1.0.0 and 1.0.1 builds had (hard-coded texts, data pack texts, shader menu
+The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu
 texts and the Iris language fix, Extreme Sound Muffler's lists, the Axiom and Flashback editor language, Gnetum's
 page) are now in [Vanilla Finest Translations](https://github.com/Hiveko75/vanilla-finest-translations).
