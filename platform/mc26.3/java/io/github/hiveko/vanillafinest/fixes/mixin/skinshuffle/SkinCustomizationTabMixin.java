@@ -26,7 +26,7 @@ public abstract class SkinCustomizationTabMixin {
             require = 0, remap = false)
     private CycleButton<?> vanillaFinest$showKeyOnly(CycleButton<?> button) {
         button.active = false;
-        button.setTooltip(Tooltip.create(Component.translatable("vanilla-finest-fixes.skinshuffle.keybind_id.info")));
+        button.setTooltip(Tooltip.create(Component.translatable("vf-fixes.skinshuffle.keybind_id.info")));
         return button;
     }
 }
