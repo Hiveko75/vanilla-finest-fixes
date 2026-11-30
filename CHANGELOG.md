@@ -38,7 +38,7 @@ when its mod has another version.
   largest, 4): a fresh grain is about one block pixel across.
 - **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
   model, the head of the player in Skin Shuffle's preview follows the mouse again, and the preview no
-  longer shivers.
+  longer shivers. On the title screen its button is level with the bottom row of buttons.
 - **Weather (26.3, 26.2, 26.1.2, 1.21.11):** Weather Effect Radius goes up to 15 (Minecraft: 10), also on
   Sodium's video settings page.
 - **Head Browser 2.6.x (26.2, 26.1.2, 1.21.11):** only in creative while in a world: taking heads (Head

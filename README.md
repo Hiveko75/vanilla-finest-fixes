@@ -180,6 +180,10 @@ different every frame and the model shivered; for these previews the frame lengt
 fixed values (so the preview does not breathe). Nothing changes for entities in the world or in the
 inventory.
 
+On the title screen, Skin Shuffle's button (and the preview standing on it) is moved onto the same line as
+the bottom row of buttons (Options, Quit Game). Skin Shuffle puts it where that row normally is; in the
+packs the row sits lower because of the row of icon buttons above it.
+
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
 Weather Effect Radius (Video Settings, also on Sodium's page) goes up to **15** instead of Minecraft's 10.

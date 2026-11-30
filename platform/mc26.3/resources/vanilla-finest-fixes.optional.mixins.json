@@ -11,7 +11,8 @@
     "immersivestorms.SandstormParticlesMixin",
     "flashback.FlashbackIconBarMixin",
     "skinshuffle.PictureInPictureRendererMixin",
-    "skinshuffle.EmfHeadAnglesMixin"
+    "skinshuffle.EmfHeadAnglesMixin",
+    "skinshuffle.TitleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
