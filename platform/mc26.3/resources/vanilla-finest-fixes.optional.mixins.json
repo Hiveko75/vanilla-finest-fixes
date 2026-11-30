@@ -12,7 +12,8 @@
     "flashback.FlashbackIconBarMixin",
     "skinshuffle.PictureInPictureRendererMixin",
     "skinshuffle.EmfHeadAnglesMixin",
-    "skinshuffle.TitleScreenMixin"
+    "skinshuffle.TitleScreenMixin",
+    "skinshuffle.OpenCarouselButtonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

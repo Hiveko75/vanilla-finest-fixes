@@ -42,6 +42,8 @@ final class MellowPreset {
     private static int ticks;
     /** null until applied once, so the first check always sets the right preset. */
     private static Boolean lastActive;
+    /** Better Clouds' settings object the preset was last set on. */
+    private static Object lastConfig;
     /** The preset that was selected before switching to the Mellow one. */
     private static Object restorePreset;
 
@@ -58,9 +60,13 @@ final class MellowPreset {
             resolve();
             if (!(boolean) isInitialized.invoke(null)) return;
             boolean active = mellowActive();
-            if (lastActive != null && lastActive == active) return;
+            Object config = instance.invoke(null);
+            // Again when Better Clouds has a new settings object (it loads its settings again, with the
+            // preset from its file selected), not only when the shader pack changed.
+            if (lastActive != null && lastActive == active && config == lastConfig) return;
+            if (!apply(config, active)) return; // presets not there yet: try again at the next check
             lastActive = active;
-            apply(instance.invoke(null), active);
+            lastConfig = config;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             disabled = true;
             LOGGER.warn("Automatic Mellow cloud preset turned off: Better Clouds or Iris is not compatible", e);
@@ -76,9 +82,10 @@ final class MellowPreset {
     }
 
     @SuppressWarnings("unchecked")
-    private static void apply(Object config, boolean active) throws ReflectiveOperationException {
+    private static boolean apply(Object config, boolean active) throws ReflectiveOperationException {
+        if (config == null) return false;
         List<Object> list = (List<Object>) presets.get(config);
-        if (list.isEmpty()) return;
+        if (list == null || list.isEmpty()) return false;
         int selected = Math.clamp(selectedPreset.getInt(config), 0, list.size() - 1);
         Object current = list.get(selected);
 
@@ -102,6 +109,7 @@ final class MellowPreset {
             }
             if (index >= 0) selectedPreset.setInt(config, index);
         }
+        return true;
     }
 
     /** A copy of the Default preset (or the first one) with the Mellow values above. */
