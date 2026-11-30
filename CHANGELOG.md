@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Skin Shuffle quick-change keys (26.3):** the key button on a skin's edit screen shows the key itself
+  ("Quick Changer Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short) instead of
+  "Keybind ID: None" or the number.
+
 ## 1.0.1
 
 - **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the

@@ -2,7 +2,15 @@ package io.github.hiveko.vanillafinest.fixes.skinshuffle;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 
 import io.github.hiveko.vanillafinest.fixes.VanillaFinestFixes;
 
@@ -65,6 +73,60 @@ public final class PresetKeys {
             if (number()) savePresets.invoke(null);
         } catch (ReflectiveOperationException | RuntimeException e) {
             fail(e);
+        }
+    }
+
+    /**
+     * The text of the key button on the skin edit screen: Skin Shuffle's "Quick-change key" heading and the
+     * key that switches to skin number {@code id} ("Quick-change key: Ctrl + 2"), or "None".
+     */
+    public static Component buttonText(int id) {
+        Component key = id >= 1 && id <= KEYS ? keyName("key.skinshuffle.preset_" + id) : null;
+        if (key == null) key = Component.translatable("skinshuffle.edit.customize.keybind_id.none");
+        return Component.translatable("skinshuffle.edit.customize.keybind_id").append(": ").append(key);
+    }
+
+    /**
+     * A key binding's keys, short: with Multi Key Bindings its modifiers first ("Ctrl + 2"; its own display
+     * name would say "Left Control + 2"). Null when there is no such key binding.
+     */
+    private static Component keyName(String id) {
+        KeyMapping mapping = null;
+        for (KeyMapping k : Minecraft.getInstance().options.keyMappings) {
+            if (k.getName().equals(id)) {
+                mapping = k;
+                break;
+            }
+        }
+        if (mapping == null) return null;
+        if (mapping.isUnbound()) return mapping.getTranslatedKeyMessage();
+        List<String> modifiers = modifiers(id);
+        if (modifiers == null || modifiers.isEmpty()) return mapping.getTranslatedKeyMessage();
+        List<String> parts = new ArrayList<>(modifiers);
+        parts.add(InputConstants.getKey(mapping.saveString()).getDisplayName().getString());
+        return Component.literal(String.join(" + ", parts));
+    }
+
+    private static Method getAllModifiers;
+
+    /** Multi Key Bindings' modifiers for a key binding ("Ctrl", "Alt", "Shift"), by reflection; null if unreadable. */
+    private static List<String> modifiers(String id) {
+        try {
+            if (getAllModifiers == null) {
+                getAllModifiers = Class.forName("us.kenny.ModifierManager").getMethod("getAllModifiers");
+            }
+            List<String> out = new ArrayList<>();
+            if (!(getAllModifiers.invoke(null) instanceof Map<?, ?> map) || !(map.get(id) instanceof Collection<?> keys)) return out;
+            for (Object k : keys) {
+                if (!(k instanceof InputConstants.Key key)) continue;
+                String name = key.getName();
+                String shortName = name.endsWith(".control") ? "Ctrl" : name.endsWith(".alt") ? "Alt"
+                        : name.endsWith(".shift") ? "Shift" : key.getDisplayName().getString();
+                if (!out.contains(shortName)) out.add(shortName);
+            }
+            return out;
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+            return null;
         }
     }
 

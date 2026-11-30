@@ -1,6 +1,7 @@
 package io.github.hiveko.vanillafinest.fixes.mixin.skinshuffle;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.hiveko.vanillafinest.fixes.skinshuffle.PresetKeys;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -9,10 +10,11 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * On Skin Shuffle's skin edit screen, the quick-change key button only shows the key the skin has: the
- * number is given by the skin's place in the list ({@link io.github.hiveko.vanillafinest.fixes.skinshuffle.PresetKeys}),
- * so a number picked here would be replaced at once. The button is greyed out and its tooltip says where
- * the number comes from. Skin Shuffle is targeted by name; if its code changes, nothing happens.
+ * On Skin Shuffle's skin edit screen, the quick-change key button only shows the key the skin has
+ * ("Quick-change key: Ctrl + 2"): the number is given by the skin's place in the list
+ * ({@link io.github.hiveko.vanillafinest.fixes.skinshuffle.PresetKeys}), so a number picked here would be
+ * replaced at once. The button is greyed out and its tooltip says where the key comes from. Skin Shuffle is
+ * targeted by name; if its code changes, nothing happens.
  */
 @Pseudo
 @Mixin(targets = "dev.imb11.skinshuffle.client.gui.components.SkinCustomizationTabComponent", remap = false)
@@ -26,6 +28,7 @@ public abstract class SkinCustomizationTabMixin {
             require = 0, remap = false)
     private CycleButton<?> vanillaFinest$showKeyOnly(CycleButton<?> button) {
         button.active = false;
+        button.setMessage(PresetKeys.buttonText(button.getValue() instanceof Integer id ? id : -1));
         button.setTooltip(Tooltip.create(Component.translatable("vf-fixes.skinshuffle.keybind_id.info")));
         return button;
     }
