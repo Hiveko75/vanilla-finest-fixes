@@ -3,8 +3,8 @@
 ## Unreleased
 
 - **Skin Shuffle quick-change keys (26.3):** the key button on a skin's edit screen shows the key itself
-  ("Quick Changer Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short) instead of
-  "Keybind ID: None" or the number.
+  ("Quick Changer Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short). Skin Shuffle
+  itself always showed "Keybind ID: None" there, whatever number the skin had.
 
 ## 1.0.1
 

@@ -28,7 +28,8 @@ public abstract class SkinCustomizationTabMixin {
             require = 0, remap = false)
     private CycleButton<?> vanillaFinest$showKeyOnly(CycleButton<?> button) {
         button.active = false;
-        button.setMessage(PresetKeys.buttonText(button.getValue() instanceof Integer id ? id : -1));
+        // the skin's own number: Skin Shuffle starts the button at "None" whatever the skin has
+        button.setMessage(PresetKeys.buttonText(PresetKeys.idOf(this)));
         button.setTooltip(Tooltip.create(Component.translatable("vf-fixes.skinshuffle.keybind_id.info")));
         return button;
     }

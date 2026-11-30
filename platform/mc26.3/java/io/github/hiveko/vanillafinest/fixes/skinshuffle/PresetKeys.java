@@ -29,6 +29,7 @@ import io.github.hiveko.vanillafinest.fixes.VanillaFinestFixes;
  */
 public final class PresetKeys {
     private static final String MANAGER = "dev.imb11.skinshuffle.client.config.SkinPresetManager";
+    private static final String PRESET = "dev.imb11.skinshuffle.client.preset.SkinPreset";
     private static final int KEYS = 9;
     private static final int NONE = -1;
 
@@ -74,6 +75,24 @@ public final class PresetKeys {
         } catch (ReflectiveOperationException | RuntimeException e) {
             fail(e);
         }
+    }
+
+    /** The quick-change number of the skin an edit screen part works on (its {@code SkinPreset} field); -1 if unknown. */
+    public static int idOf(Object owner) {
+        if (!init()) return NONE;
+        try {
+            for (Class<?> c = owner.getClass(); c != null; c = c.getSuperclass()) {
+                for (Field f : c.getDeclaredFields()) {
+                    if (!f.getType().getName().equals(PRESET)) continue;
+                    f.setAccessible(true);
+                    Object preset = f.get(owner);
+                    return preset == null ? NONE : (int) getId.invoke(preset);
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            fail(e);
+        }
+        return NONE;
     }
 
     /**
@@ -142,7 +161,7 @@ public final class PresetKeys {
             } catch (NoSuchFieldException ignored) {
                 loadingLock = null;
             }
-            Class<?> preset = Class.forName("dev.imb11.skinshuffle.client.preset.SkinPreset");
+            Class<?> preset = Class.forName(PRESET);
             getId = preset.getMethod("getKeybindId");
             setId = preset.getMethod("setKeybindId", int.class);
             ready = true;
