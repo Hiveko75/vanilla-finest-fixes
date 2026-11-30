@@ -192,6 +192,17 @@ order of Skin Shuffle's list, every time Skin Shuffle saves or loads the list, s
 when skins are added, deleted or moved. Skins after the ninth have no number. On a skin's edit screen the key button
 is greyed out and only shows the key; its tooltip says that the number follows the skin's place in the list.
 
+## LAN World Plug-n-Play module (needs LAN World Plug-n-Play 2.1; 26.3)
+
+LAN World Plug-n-Play replaces the pause menu's World Options screen with its own. The module adds a
+Data Packs button there, next to Game Rules. It shows the world's data packs on Minecraft's pack screen,
+which Packed Packs replaces with its own when it is installed. The screen works on its own copy of the
+pack list (made like the Create World screen's), so the running server is not touched while you choose;
+when you leave the screen with changes, the server reloads its data packs with the new selection on its
+own thread, as /datapack enable and /datapack disable would, and the world keeps the selection. Packs
+that need experimental features the world was not created with are left out; packs that bring such
+features stay on.
+
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
 Weather Effect Radius (Video Settings, also on Sodium's page) goes up to **15** instead of Minecraft's 10.
@@ -204,7 +215,7 @@ range, which is raised too (only those versions, `sodium.weather`). 1.21.1 has n
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, LAN World Plug-n-Play, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
