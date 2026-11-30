@@ -174,7 +174,11 @@ Shuffle's preview (title screen, pause menu, its own screens) looked straight ah
 the mouse. Skin Shuffle draws the preview from a hand-filled player state, without an entity; Entity Model
 Features only knows the head angles of states made from an entity and gave the pack's animation 0 for
 "head_yaw" and "head_pitch". The module answers those two from the preview's own state while such a
-preview is drawn. Nothing changes for entities in the world or in the inventory.
+preview is drawn. Such a preview also has nowhere to keep an animation's variables between frames, so
+animations that ease values in by the frame's length, or move with the entity's age, came out a little
+different every frame and the model shivered; for these previews the frame length and the age are held at
+fixed values (so the preview does not breathe). Nothing changes for entities in the world or in the
+inventory.
 
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 

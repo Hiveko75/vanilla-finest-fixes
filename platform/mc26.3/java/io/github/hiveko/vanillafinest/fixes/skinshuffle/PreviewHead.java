@@ -20,6 +20,11 @@ import net.minecraft.util.Mth;
  * questions are answered from it.
  */
 public final class PreviewHead {
+    /** The frame length (seconds) animations get for such a preview: one frame at 60 a second, always. */
+    public static final float FRAME_TIME = 1f / 60f;
+    /** The age (ticks) animations get for such a preview: fixed, and young enough for "just appeared" rules. */
+    public static final float AGE = 0.5f;
+
     private static LivingEntityRenderState current;
     private static Method etfState;
     private static boolean etfChecked;
