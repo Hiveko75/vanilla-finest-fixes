@@ -186,6 +186,12 @@ packs the row sits lower because of the row of icon buttons above it. The player
 (title screen and pause menu) stands 8 pixels lower, so its feet are level with the bottom edge of the
 row of buttons above.
 
+Skin Shuffle's nine quick-change keys ("Preset Keybind 1" to "9") only work for skins that were given a
+number on their edit screen, and new skins get none. The module numbers the first nine skins 1 to 9 in the
+order of Skin Shuffle's list, every time Skin Shuffle saves or loads the list, so the keys follow the list
+when skins are added, deleted or moved. Skins after the ninth have no number, and a number chosen by hand
+is replaced by the skin's place in the list.
+
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
 Weather Effect Radius (Video Settings, also on Sodium's page) goes up to **15** instead of Minecraft's 10.

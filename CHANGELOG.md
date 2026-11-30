@@ -40,6 +40,11 @@ when its mod has another version.
   model, the head of the player in Skin Shuffle's preview follows the mouse again, and the preview no
   longer shivers. On the title screen its button is level with the bottom row of buttons, and the preview
   player stands closer to the button (title screen and pause menu).
+- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
+  "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
+  Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
+  numbers follow the list when skins are added, deleted or moved; a number chosen on a skin's edit screen
+  is replaced by its place in the list.
 - **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
   pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
   loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.

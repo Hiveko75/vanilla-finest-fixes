@@ -13,7 +13,8 @@
     "skinshuffle.PictureInPictureRendererMixin",
     "skinshuffle.EmfHeadAnglesMixin",
     "skinshuffle.TitleScreenMixin",
-    "skinshuffle.OpenCarouselButtonMixin"
+    "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPresetManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
