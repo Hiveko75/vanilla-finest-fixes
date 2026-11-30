@@ -43,8 +43,8 @@ when its mod has another version.
 - **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
   "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
   Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
-  numbers follow the list when skins are added, deleted or moved; a number chosen on a skin's edit screen
-  is replaced by its place in the list.
+  numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
+  only shows the key (greyed out, with a tooltip that says where the number comes from).
 - **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
   pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
   loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.

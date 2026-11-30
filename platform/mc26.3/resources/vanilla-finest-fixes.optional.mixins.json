@@ -14,7 +14,8 @@
     "skinshuffle.EmfHeadAnglesMixin",
     "skinshuffle.TitleScreenMixin",
     "skinshuffle.OpenCarouselButtonMixin",
-    "skinshuffle.SkinPresetManagerMixin"
+    "skinshuffle.SkinPresetManagerMixin",
+    "skinshuffle.SkinCustomizationTabMixin"
   ],
   "injectors": {
     "defaultRequire": 1

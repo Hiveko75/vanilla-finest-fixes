@@ -5,5 +5,6 @@
   "better-clouds-toggle.message.on": "On",
   "better-clouds-toggle.message.off": "Off",
   "better-clouds-toggle.message.failed": "Better Clouds could not be toggled (see log)",
-  "subtitles.entity.baby_chicken.hurt": "Chick hurts"
+  "subtitles.entity.baby_chicken.hurt": "Chick hurts",
+  "vanilla-finest-fixes.skinshuffle.keybind_id.info": "The quick-change key follows the skin's place in the list: the first nine skins get keys 1 to 9."
 }
