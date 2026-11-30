@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
+  model, the head of the player in Skin Shuffle's preview follows the mouse again.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

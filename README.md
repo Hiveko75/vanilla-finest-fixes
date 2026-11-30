@@ -167,6 +167,15 @@ Sandstorm grains are much smaller: Immersive Storms spawns them at dust size 10,
 pixel (1/16 block) across; grains grow to 2 and 3×4 pixels as they age, as in Immersive Storms. Ambient wind
 particles are unchanged.
 
+## Skin Shuffle module (needs Skin Shuffle 2.14; 26.3)
+
+With Entity Model Features and a resource pack that animates the player model, the player in Skin
+Shuffle's preview (title screen, pause menu, its own screens) looked straight ahead instead of following
+the mouse. Skin Shuffle draws the preview from a hand-filled player state, without an entity; Entity Model
+Features only knows the head angles of states made from an entity and gave the pack's animation 0 for
+"head_yaw" and "head_pitch". The module answers those two from the preview's own state while such a
+preview is drawn. Nothing changes for entities in the world or in the inventory.
+
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
 Weather Effect Radius (Video Settings, also on Sodium's page) goes up to **15** instead of Minecraft's 10.
@@ -179,7 +188,7 @@ range, which is raised too (only those versions, `sodium.weather`). 1.21.1 has n
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |

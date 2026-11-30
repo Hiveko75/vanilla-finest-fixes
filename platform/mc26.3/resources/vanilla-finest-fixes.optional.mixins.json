@@ -9,7 +9,9 @@
     "eso.TooltipRenderHelperMixin",
     "weather.OptionsWeatherRadiusMixin",
     "immersivestorms.SandstormParticlesMixin",
-    "flashback.FlashbackIconBarMixin"
+    "flashback.FlashbackIconBarMixin",
+    "skinshuffle.PictureInPictureRendererMixin",
+    "skinshuffle.EmfHeadAnglesMixin"
   ],
   "injectors": {
     "defaultRequire": 1
