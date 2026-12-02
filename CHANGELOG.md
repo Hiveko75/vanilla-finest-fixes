@@ -1,24 +1,5 @@
 # Changelog
 
-## 1.0.2
-
-- **Skin Shuffle quick-change keys (26.3):** the key button on a skin's edit screen shows the key itself
-  ("Quick Changer Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short). Skin Shuffle
-  itself always showed "Keybind ID: None" there, whatever number the skin had.
-
-## 1.0.1
-
-- **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the
-  bottom row of buttons, and the preview player stands closer to the button (title screen and pause menu).
-- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
-  "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
-  Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
-  numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
-  only shows the key (greyed out, with a tooltip that says where the number comes from).
-- **Better Clouds:** the "Mellow (auto)" preset is also selected when the game starts with a Mellow shader
-  pack already on. The preset was only set once per shader change; when Better Clouds' presets were not
-  loaded yet at that moment, or Better Clouds loaded its settings again afterwards, the selection was lost.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -33,7 +14,7 @@ when its mod has another version.
   shaders are disabled, if Iris turned it off for them. **26.3:** the enchantment glint crash of Iris
   1.11.7 ("Close the existing render pass") is fixed.
 - **Better Clouds (all versions):** toggle key (F9 in the packs), the "Mellow (auto)" preset is chosen
-  automatically while a Mellow shader pack is on, and clouds are hidden behind Voxy's distant terrain
+  automatically while a Mellow shader pack is on (also when the game starts with one already on), and clouds are hidden behind Voxy's distant terrain
   (26.2: Better Clouds 1.14 compared its clouds with Voxy's depth on the wrong scale, and with a placeholder
   projection instead of Voxy's, while a shader pack was on). 26.2: Better Clouds 1.14 no longer adds another "Default" preset on every start, and the
   selected preset (such as "Mellow (auto)") stays selected when it re-sorts its presets.
@@ -57,6 +38,15 @@ when its mod has another version.
   largest, 4): a fresh grain is about one block pixel across.
 - **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
   model, the head of the player in Skin Shuffle's preview follows the mouse again.
+- **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the
+  bottom row of buttons, and the preview player stands closer to the button (title screen and pause menu).
+- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
+  "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
+  Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
+  numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
+  shows the key itself, greyed out, with a tooltip that says where the number comes from ("Quick Changer
+  Keybind: Ctrl + 2"; with Multi Key Bindings its modifiers come first, short). Skin Shuffle itself always
+  showed "Keybind ID: None" there.
 - **Weather (26.3, 26.2, 26.1.2, 1.21.11):** Weather Effect Radius goes up to 15 (Minecraft: 10), also on
   Sodium's video settings page.
 - **Head Browser 2.6.x (26.2, 26.1.2, 1.21.11):** only in creative while in a world: taking heads (Head
