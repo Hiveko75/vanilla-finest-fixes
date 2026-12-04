@@ -24,7 +24,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1, 1.4.2) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
@@ -32,7 +32,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 | Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser |
 |---|---|---|---|---|---|---|---|---|---|
-| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1 | – (own port) |
+| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1, 1.4.2 | – (own port) |
 | 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 |
 | 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 |
 | 1.21.11 | 1.10.x | – | 1.13.x | – | 1.4.9 | 1.0.5 | – | – | 2.6.1 |
@@ -142,7 +142,7 @@ asked for that Voxy left out, plus a short list of known ones like `inIceCaves`,
 uses it and declares it nowhere, so a shader that already compiles is never changed. The log names
 the uniforms once ("Voxy shader fix: …").
 
-## Enchanted's Sodium Options module (1.4.1 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
+## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
 Enchanted's Sodium Options draws its option tooltips itself, in its own box beside the option list. This
 module shows the same text (the option and its value, the description, the performance impact) as a

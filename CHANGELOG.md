@@ -29,7 +29,7 @@ when its mod has another version.
   longer crash the game with Improved Transparency on.
 - **ImageIO (all versions):** ImageIO's disk cache is off, so mods reading images through ImageIO no
   longer write a temp file per image.
-- **Enchanted's Sodium Options (26.3 1.4.1, 26.2 1.3.1, 26.1.2 1.3.2, 1.21.11 1.1.8):** its option tooltips are drawn as normal Minecraft tooltips, wrapped to at most half the screen (Enhanced
+- **Enchanted's Sodium Options (26.3 1.4.1 and 1.4.2, 26.2 1.3.1, 26.1.2 1.3.2, 1.21.11 1.1.8):** its option tooltips are drawn as normal Minecraft tooltips, wrapped to at most half the screen (Enhanced
   Tooltips' limit), so longer texts no longer leave single words on their own lines.
 - **Baby chicken subtitle:** the baby chicken's hurt sound gets its subtitle ("Chick hurts"): vanilla's sound
   asks for `subtitles.entity.baby_chicken.hurt`, but the game only has a text for `…hurts`, so the subtitle
