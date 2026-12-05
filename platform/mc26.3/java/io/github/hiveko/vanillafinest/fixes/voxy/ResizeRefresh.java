@@ -20,23 +20,23 @@ import net.minecraft.client.Minecraft;
  *
  * <p>Two ways, chosen with {@code voxyResizeRefresh} in config/vanilla-finest-fixes.properties:
  * <ul>
- *   <li>{@code buffers} (default): the game is told that its framebuffer has another height, through the same
- *       method the window uses when its size changes ({@code Window.onFramebufferResize}), and a few ticks
+ *   <li>{@code buffers} (default): the game is told that its framebuffer is one pixel row lower, through the
+ *       same method the window uses when its size changes ({@code Window.onFramebufferResize}), and one tick
  *       later it is told the real size again. The game, Iris, Voxy and every other mod resize their buffers
- *       twice, as with F11; the window itself is not touched. While the other size is in effect the picture
- *       only fills part of the window.</li>
+ *       twice, as with F11; the window itself is not touched. Tested in game: one percent less height for one
+ *       tick was enough for the fast state; half the height for two ticks showed as a flash.</li>
  *   <li>{@code window}: fullscreen is really toggled and toggled back (what the F11 key does).</li>
  *   <li>{@code off}.</li>
  * </ul>
  * Other settings: {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws first, default 30),
- * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 2, with {@code window} 10) and
- * {@code voxyResizeRefreshPercent} (the other height in percent of the real one, default 50; {@code buffers} only).
+ * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 1, with {@code window} 10) and
+ * {@code voxyResizeRefreshPixels} (how many pixel rows lower the other height is, default 1; {@code buffers} only).
  */
 public final class ResizeRefresh {
     private static final String MODE_KEY = "voxyResizeRefresh";
     private static final String DELAY_KEY = "voxyResizeRefreshDelayFrames";
     private static final String TICKS_KEY = "voxyResizeRefreshTicks";
-    private static final String PERCENT_KEY = "voxyResizeRefreshPercent";
+    private static final String PIXELS_KEY = "voxyResizeRefreshPixels";
 
     private static boolean failed;
     private static boolean requested;
@@ -90,14 +90,17 @@ public final class ResizeRefresh {
                 return;
             }
             windowMode = "window".equals(mode);
-            int ticks = number(TICKS_KEY, windowMode ? 10 : 2, 1, 200);
+            int ticks = number(TICKS_KEY, windowMode ? 10 : 1, 1, 200);
             if (windowMode) {
                 ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
                 VanillaFinestFixes.LOGGER.info("Voxy resize refresh: fullscreen toggled, toggling back in {} tick(s)", ticks);
             } else {
                 Window window = mc.getWindow();
                 Window.FramebufferSize real = window.queryFramebufferSize();
-                int height = Math.max(1, real.height() * number(PERCENT_KEY, 50, 1, 99) / 100);
+                int height = Math.max(1, real.height() - number(PIXELS_KEY, 1, 1, 100_000));
+                if (height == real.height()) {
+                    return;     // a framebuffer one pixel high: there is no other height to report
+                }
                 ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(real.width(), height);
                 VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
                         real.width(), height, real.width(), real.height(), ticks);
