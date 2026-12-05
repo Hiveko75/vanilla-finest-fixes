@@ -1,17 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Voxy resize refresh (26.3, Voxy 0.2.20):** after a new Voxy renderer has drawn its first 30 frames, the game
-  is taken through a resize once: its framebuffer is reported one pixel row lower for one tick, then at the real
-  size again (`voxyResizeRefresh=buffers`, the default), or fullscreen is really toggled twice (`window`); `off`
-  switches it off. On the test system a new renderer's opaque pass took about 2.3 ms of GPU time and about
-  0.6 ms after a real resize (leaving and re-entering fullscreen); the cause is not known. Settings in
-  `config/vanilla-finest-fixes.properties`: `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks`,
-  `voxyResizeRefreshPixels`. The GUI (scale, open screen, mouse position) is left out of the resize. Tested in
-  game with half the height (works, visible flash), one percent less and one row less (both work, barely
-  noticeable); leaving the GUI out is not tested yet.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -71,6 +59,15 @@ when its mod has another version.
   session. Shader packs' distant-terrain shaders compile again when the pack uses a value Iris does not
   provide on this Minecraft version (Complementary r5.10 in the End on 26.3: `inIceCaves`); such values
   are set to 0, the pack's own default, and shaders that already compile are not changed.
+- **Voxy resize refresh (26.3, Voxy 0.2.20):** with a shader pack on, Voxy's distant terrain is slow after a world
+  is opened or the shader is reloaded, and stays slow until the window is resized (on the test system Voxy's opaque
+  pass took about 2.3 ms of GPU time instead of about 0.6 ms for the same terrain; the cause is not known). After a
+  new Voxy renderer has drawn its first 30 frames, the game is now taken through a resize once: its framebuffer is
+  reported one pixel row lower for one tick, then at the real size again. The window itself is not touched, and
+  the GUI (scale, open screen, mouse position) is left out of it. `voxyResizeRefresh` in
+  `config/vanilla-finest-fixes.properties` chooses how: `buffers` (default), `window` (fullscreen is really toggled
+  twice) or `off`; `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks` and `voxyResizeRefreshPixels` change
+  the numbers.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu
