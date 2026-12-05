@@ -6,6 +6,7 @@
   "client": [
     "voxy.IrisShaderPatchMixin",
     "voxy.IrisVoxyRenderPipelineDataMixin",
+    "voxy.VoxyRenderSystemMixin",
     "eso.TooltipRenderHelperMixin",
     "weather.OptionsWeatherRadiusMixin",
     "immersivestorms.SandstormParticlesMixin",
