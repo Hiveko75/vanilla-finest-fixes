@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Iris shader refresh (26.3, Iris 1.11.7):** about a second after a new shader is in use in a world, the
+  shader is released for 20 ticks and built again, which is what pressing the shader toggle key twice does.
+  On the test system a shader built in one go ran at 72 to 77 fps in a test spot and at 88 to 92 fps after
+  that; the cause is not known. Iris' setting and `iris.properties` stay untouched. Off with
+  `shaderRefresh=false` in `config/vanilla-finest-fixes.properties`; `shaderRefreshOffTicks` and
+  `shaderRefreshDelayTicks` set the two waiting times. Not tested in game yet.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

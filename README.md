@@ -24,7 +24,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1, 1.4.2), Cull Leaves (4.1.2) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1, 1.4.2), Cull Leaves (4.1.2) and Iris' glint fix and shader refresh (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
@@ -53,6 +53,23 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
   ([IrisShaders/Iris#3390](https://github.com/IrisShaders/Iris/issues/3390)). The glint textures
   are now loaded at the start of every frame, before any render pass. Older Iris versions don't
   look the texture up there, so they don't need it.
+- **Shader refresh (26.3, Iris 1.11.7 only).** Does by itself what pressing Iris' shader toggle key
+  twice does. On the test system (RTX 5090, 3840x2160, Complementary Unbound + Euphoria Patches, Voxy)
+  a shader that Iris builds in one go, at game start, on a reload, or on every world join with the
+  Euphoria Patcher mod, ran at 72 to 77 fps in a test spot. After the shader was switched off for about a
+  second and on again, the same spot ran at 88 to 92 fps. Reloading the shader did not help, and the cause
+  is not known; the module only repeats what helped.
+  - About a second after a new shader is in use in a world (no screen open), the shader is released,
+    the game draws 20 ticks without it, and the shader is built again. This shows as a short moment
+    without the shader and adds two shader loads.
+  - Iris' own setting is not changed and `iris.properties` is not written; while the shader is held off,
+    Iris' log says "Shaders are disabled because enableShaders is set to false".
+  - A shader that was switched on by hand after at least 20 ticks without one is left alone. At least
+    ten seconds pass between two refreshes.
+  - Settings in `config/vanilla-finest-fixes.properties`: `shaderRefresh=false` switches it off,
+    `shaderRefreshOffTicks` (default 20) is how long the shader stays off, `shaderRefreshDelayTicks`
+    (default 20) how long the new shader must be in use first.
+  - Entering another dimension builds a new shader, so it is refreshed too.
 
 ## Better Clouds module (needs Better Clouds and Fabric API)
 
@@ -218,7 +235,7 @@ range, which is raised too (only those versions, `sodium.weather`). 1.21.1 has n
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix and shader refresh), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
