@@ -9,7 +9,8 @@
     "headbrowser.BrowseScreenMixin",
     "headbrowser.HeadBrowserConfigMixin",
     "weather.OptionsWeatherRadiusMixin",
-    "weather.SodiumWeatherRangeMixin"
+    "weather.SodiumWeatherRangeMixin",
+    "cullleaves.CullLeavesClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

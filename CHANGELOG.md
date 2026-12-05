@@ -36,6 +36,10 @@ when its mod has another version.
   showed the key.
 - **Immersive Storms 1.8.0 (26.3):** sandstorm grains are much smaller (dust size 2.2 instead of the
   largest, 4): a fresh grain is about one block pixel across.
+- **Cull Leaves 4.1.2 (26.3, 26.2, 26.1.2):** the check that skips leaf blocks covered on all six sides
+  (switched on by Better Leaves and Mizuno's leaves) creates no temporary objects. Cull Leaves made seven
+  per leaf block in every chunk rebuild. The same leaves are hidden; the face test now gets the neighbour's
+  own position instead of the leaf's.
 - **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
   model, the head of the player in Skin Shuffle's preview follows the mouse again.
 - **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the

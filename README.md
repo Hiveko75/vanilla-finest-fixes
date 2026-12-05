@@ -24,19 +24,19 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1, 1.4.2) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1, 1.4.2), Cull Leaves (4.1.2) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
 - ImageIO isn't tied to a mod and is always on.
 
-| Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser |
-|---|---|---|---|---|---|---|---|---|---|
-| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1, 1.4.2 | – (own port) |
-| 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 |
-| 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 |
-| 1.21.11 | 1.10.x | – | 1.13.x | – | 1.4.9 | 1.0.5 | – | – | 2.6.1 |
-| 1.21.1 | 1.8.x | – | 1.13.x | – | 1.4.7.5 | 1.0.5 | – | – | – (own port) |
+| Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser | Cull Leaves |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1, 1.4.2 | – (own port) | 4.1.2 |
+| 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 | 4.1.2 |
+| 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 | 4.1.2 |
+| 1.21.11 | 1.10.x | – | 1.13.x | – | 1.4.9 | 1.0.5 | – | – | 2.6.1 | – |
+| 1.21.1 | 1.8.x | – | 1.13.x | – | 1.4.7.5 | 1.0.5 | – | – | – (own port) | – |
 
 ## Iris module (needs Iris)
 
@@ -167,6 +167,20 @@ Sandstorm grains are much smaller: Immersive Storms spawns them at dust size 10,
 pixel (1/16 block) across; grains grow to 2 and 3×4 pixels as they age, as in Immersive Storms. Ambient wind
 particles are unchanged.
 
+## Cull Leaves module (needs Cull Leaves 4.1.2; 26.3, 26.2, 26.1.2)
+
+When a resource pack asks for it (`forceHideInnerLeaves`, set by Better Leaves and Mizuno's leaves), Cull
+Leaves skips every leaf block that is covered on all six sides by leaves or full blocks. It checks this for
+each leaf block whenever a chunk section is rebuilt, and each check copied the list of directions and made a
+new position object for every neighbour: seven short-lived objects per leaf block, so up to 28,672 for a
+section full of leaves, which the garbage collector has to clear away later.
+
+The module replaces that one method with the same check, using one direction list and one reusable
+position per rebuild thread, so it creates no objects at all. Java can sometimes optimise such objects
+away by itself; this does not depend on it. The same leaves are hidden as before. The only difference is
+that the face test now gets the neighbour's own position (Cull Leaves passed the leaf's), which matters
+only for blocks whose shape depends on where they stand.
+
 ## Skin Shuffle module (needs Skin Shuffle 2.14; 26.3)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
@@ -204,9 +218,9 @@ range, which is raised too (only those versions, `sodium.weather`). 1.21.1 has n
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Weather |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
 | `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO |
 
@@ -240,6 +254,8 @@ together with the old separate mods.
   block; `IrisVoxyRenderPipelineData.opaqueFragPatch()` / `translucentFragPatch()` get the missing
   declarations in front (`MissingUniforms`). Both mixins are in the non-required configuration
   (`vanilla-finest-fixes.optional.mixins.json`), so a problem there only logs an error.
+- Cull Leaves: `CullLeavesClient.shouldHideBlock` is replaced (`@Overwrite`, targeted by class name, in
+  the non-required configuration); the check itself is `InnerLeaves` in `platform/mc26/`.
 
 ## Building
 

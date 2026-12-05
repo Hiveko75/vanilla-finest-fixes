@@ -87,6 +87,10 @@ public class VanillaFinestFixes implements ClientModInitializer {
             LOGGER.info("Immersive Storms module active (smaller sandstorm grains)");
         }
 
+        if (check("Cull Leaves", "cullleaves")) {
+            LOGGER.info("Cull Leaves module active (inner-leaf check without temporary objects)");
+        }
+
         if (check("Skin Shuffle", "skinshuffle")) {
             LOGGER.info("Skin Shuffle module active (preview head follows the mouse with an animated player model)");
         }

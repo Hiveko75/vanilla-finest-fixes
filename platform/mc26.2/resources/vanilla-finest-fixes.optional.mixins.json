@@ -15,7 +15,8 @@
     "betterclouds.VoxyCloudDepthRangeMixin",
     "betterclouds.VoxyCloudProjectionMixin",
     "betterclouds.PresetListMixin",
-    "flashback.FlashbackIconBarMixin"
+    "flashback.FlashbackIconBarMixin",
+    "cullleaves.CullLeavesClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * made for ({@link ModuleCheck}): mixin.iris.* needs Iris (GlintTexturesMixin: the Iris version with the
  * glint bug), mixin.voxy.* Voxy, mixin.elytratrails.* Elytra Contrails, mixin.touchnmotion.* Touch'n
  * Motion, mixin.atmospherics.* Atmospherics, mixin.eso.* Enchanted's Sodium Options, mixin.headbrowser.*
- * Head Browser, mixin.flashback.* Flashback (not with Flashback Settings), mixin.skinshuffle.* Skin Shuffle
- * and mixin.betterclouds.* Better Clouds (26.2: Better Clouds 1.14). Otherwise they are skipped, so nothing fails at startup.
+ * Head Browser, mixin.flashback.* Flashback (not with Flashback Settings), mixin.skinshuffle.* Skin Shuffle,
+ * mixin.cullleaves.* Cull Leaves and mixin.betterclouds.* Better Clouds (26.2: Better Clouds 1.14). Otherwise they are skipped, so nothing fails at startup.
  *
  * <p>The translation modules (hard-coded texts, data pack texts, shader menu texts, Gnetum, Extreme Sound
  * Muffler, the editors) are in Vanilla Finest Translations.
@@ -52,6 +52,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.betterclouds.")) return "betterclouds";
         if (mixinClassName.contains(".mixin.flashback.")) return "flashback";
         if (mixinClassName.contains(".mixin.skinshuffle.")) return "skinshuffle";
+        if (mixinClassName.contains(".mixin.cullleaves.")) return "cullleaves";
         if (mixinClassName.endsWith(".mixin.weather.SodiumWeatherRangeMixin")) return "sodium.weather";
         return null;
     }
