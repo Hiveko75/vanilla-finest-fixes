@@ -8,8 +8,9 @@
   switches it off. On the test system a new renderer's opaque pass took about 2.3 ms of GPU time and about
   0.6 ms after a real resize (leaving and re-entering fullscreen); the cause is not known. Settings in
   `config/vanilla-finest-fixes.properties`: `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks`,
-  `voxyResizeRefreshPixels`. Tested in game with half the height (works, visible flash) and with one percent
-  less (works); the one pixel step is not tested yet.
+  `voxyResizeRefreshPixels`. The GUI (scale, open screen, mouse position) is left out of the resize. Tested in
+  game with half the height (works, visible flash), one percent less and one row less (both work, barely
+  noticeable); leaving the GUI out is not tested yet.
 
 ## 1.0.0
 

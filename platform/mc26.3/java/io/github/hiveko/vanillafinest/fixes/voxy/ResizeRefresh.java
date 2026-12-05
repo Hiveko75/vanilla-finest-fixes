@@ -24,7 +24,10 @@ import net.minecraft.client.Minecraft;
  *       same method the window uses when its size changes ({@code Window.onFramebufferResize}), and one tick
  *       later it is told the real size again. The game, Iris, Voxy and every other mod resize their buffers
  *       twice, as with F11; the window itself is not touched. Tested in game: one percent less height for one
- *       tick was enough for the fast state; half the height for two ticks showed as a flash.</li>
+ *       tick was enough for the fast state; half the height for two ticks showed as a flash. The GUI is left
+ *       out of both calls ({@link #keepGui()}): with one row less the game would otherwise pick a lower GUI
+ *       scale for that tick where the scale is the largest one that fits (height = 240 x scale, for example
+ *       scale 9 at 2160 rows), and it would lay an open screen out again.</li>
  *   <li>{@code window}: fullscreen is really toggled and toggled back (what the F11 key does).</li>
  *   <li>{@code off}.</li>
  * </ul>
@@ -42,6 +45,7 @@ public final class ResizeRefresh {
     private static boolean requested;
     private static int ticksLeft = -1;       // >= 0 while the other state is in effect
     private static boolean windowMode;
+    private static boolean keepGui;          // true while this class reports a framebuffer size to the game
 
     private static boolean shadowLookedUp;
     private static Method irisShadowActive;
@@ -62,6 +66,24 @@ public final class ResizeRefresh {
     /** Frames a new renderer draws before it asks for the refresh, or -1 when the refresh is off. */
     public static int delayFrames() {
         return failed || "off".equals(mode()) ? -1 : number(DELAY_KEY, 30, 1, 100_000);
+    }
+
+    /**
+     * True while the refresh reports a framebuffer size: {@code Minecraft.resizeGui()} is skipped then, so the GUI
+     * scale, an open screen and the mouse position stay as they are.
+     */
+    public static boolean keepGui() {
+        return keepGui;
+    }
+
+    /** Reports a framebuffer size to the game the way the window does on a resize event, without the GUI part. */
+    private static void report(Window window, int width, int height) {
+        keepGui = true;
+        try {
+            ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(width, height);
+        } finally {
+            keepGui = false;
+        }
     }
 
     /** Called by a Voxy renderer when it has drawn its first frames. The refresh itself runs at the next tick. */
@@ -101,7 +123,7 @@ public final class ResizeRefresh {
                 if (height == real.height()) {
                     return;     // a framebuffer one pixel high: there is no other height to report
                 }
-                ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(real.width(), height);
+                report(window, real.width(), height);
                 VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
                         real.width(), height, real.width(), real.height(), ticks);
             }
@@ -119,7 +141,7 @@ public final class ResizeRefresh {
         } else {
             Window window = mc.getWindow();
             Window.FramebufferSize real = window.queryFramebufferSize();
-            ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(real.width(), real.height());
+            report(window, real.width(), real.height());
         }
         VanillaFinestFixes.LOGGER.info("Voxy resize refresh: done");
     }

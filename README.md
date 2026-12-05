@@ -154,6 +154,8 @@ So after a new Voxy renderer has drawn its first 30 frames, the whole game is ta
   window itself uses when its size changes, and one tick later it is told the real size again. The game, Iris,
   Voxy and the other mods resize their buffers twice, as with F11; the window is not touched. In the test one
   percent less height for one tick was enough; half the height for two ticks worked too but showed as a flash.
+  The GUI is left out of both calls: with one row less the game would otherwise pick a lower GUI scale for that
+  tick where the scale is the largest one that fits (scale 9 at 2160 rows, 6 at 1440, 3 at 720).
 - `window`: fullscreen is really toggled and toggled back after 10 ticks, which is what F11 twice does.
 - `off`.
 
