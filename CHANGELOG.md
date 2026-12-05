@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-- **Voxy resize refresh (26.3, Voxy 0.2.20):** every new Voxy renderer sees a window resize once: after its
-  first 30 frames its viewport is reported at half size for 3 frames, then at the real size again. On the test
-  system a new renderer's opaque pass took about 2.3 ms of GPU time and about 0.6 ms after a real resize
-  (leaving and re-entering fullscreen); the cause is not known. Off with `voxyResizeRefresh=false` in
-  `config/vanilla-finest-fixes.properties`; `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshFrames` and
-  `voxyResizeRefreshPercent` change the numbers. Not tested in game yet.
+- **Voxy resize refresh (26.3, Voxy 0.2.20):** after a new Voxy renderer has drawn its first 30 frames, the game
+  is taken through a resize once: its framebuffer is reported half as high for 2 ticks, then at the real size
+  again (`voxyResizeRefresh=buffers`, the default), or fullscreen is really toggled twice (`window`); `off`
+  switches it off. On the test system a new renderer's opaque pass took about 2.3 ms of GPU time and about
+  0.6 ms after a real resize (leaving and re-entering fullscreen); the cause is not known. Settings in
+  `config/vanilla-finest-fixes.properties`: `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks`,
+  `voxyResizeRefreshPercent`. Not tested in game yet.
 
 ## 1.0.0
 

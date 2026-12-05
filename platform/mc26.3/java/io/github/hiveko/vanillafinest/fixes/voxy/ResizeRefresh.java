@@ -2,30 +2,46 @@ package io.github.hiveko.vanillafinest.fixes.voxy;
 
 import java.lang.reflect.Method;
 
+import com.mojang.blaze3d.platform.Window;
 import io.github.hiveko.vanillafinest.fixes.FixesSettings;
 import io.github.hiveko.vanillafinest.fixes.VanillaFinestFixes;
+import io.github.hiveko.vanillafinest.fixes.mixin.voxy.MinecraftInvoker;
+import io.github.hiveko.vanillafinest.fixes.mixin.voxy.WindowInvoker;
+import net.minecraft.client.Minecraft;
 
 /**
- * Lets every new Voxy renderer see a window resize once, shortly after it was created.
+ * Repeats, for every new Voxy renderer, what leaving and re-entering fullscreen does to the game's buffers.
  *
  * <p>Measured on 26.3 with Voxy 0.2.20, Iris 1.11.7 and Complementary Unbound + Euphoria Patches (RTX 5090,
  * 3840x2160): a newly created Voxy renderer (after joining a world, after a shader reload, after Voxy or its
  * rendering was switched off and on) needs about 2.3 ms of GPU time for its opaque pass, where the same quads
- * take about 0.6 ms after the window was resized and resized back (leaving and re-entering fullscreen). Why is
- * not known. This repeats the resize for Voxy alone: for a few frames its viewport is reported smaller than it
- * is, which makes Voxy replace its screen-sized buffers, and then the real size is reported again.
+ * take about 0.6 ms after the window was resized and resized back (F11 twice). Why is not known. Telling only
+ * Voxy about another size did not help (first version of this module), so this goes one level up.
  *
- * <p>Settings in config/vanilla-finest-fixes.properties, read when a renderer is created:
- * {@code voxyResizeRefresh} (true/false), {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws
- * before the refresh, default 30), {@code voxyResizeRefreshFrames} (how many frames the smaller size is
- * reported, default 3) and {@code voxyResizeRefreshPercent} (the smaller size in percent of the real one,
- * default 50). During those frames Voxy draws its distant terrain at the smaller size.
+ * <p>Two ways, chosen with {@code voxyResizeRefresh} in config/vanilla-finest-fixes.properties:
+ * <ul>
+ *   <li>{@code buffers} (default): the game is told that its framebuffer has another height, through the same
+ *       method the window uses when its size changes ({@code Window.onFramebufferResize}), and a few ticks
+ *       later it is told the real size again. The game, Iris, Voxy and every other mod resize their buffers
+ *       twice, as with F11; the window itself is not touched. While the other size is in effect the picture
+ *       only fills part of the window.</li>
+ *   <li>{@code window}: fullscreen is really toggled and toggled back (what the F11 key does).</li>
+ *   <li>{@code off}.</li>
+ * </ul>
+ * Other settings: {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws first, default 30),
+ * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 2, with {@code window} 10) and
+ * {@code voxyResizeRefreshPercent} (the other height in percent of the real one, default 50; {@code buffers} only).
  */
 public final class ResizeRefresh {
-    private static final String ENABLED_KEY = "voxyResizeRefresh";
+    private static final String MODE_KEY = "voxyResizeRefresh";
     private static final String DELAY_KEY = "voxyResizeRefreshDelayFrames";
-    private static final String FRAMES_KEY = "voxyResizeRefreshFrames";
+    private static final String TICKS_KEY = "voxyResizeRefreshTicks";
     private static final String PERCENT_KEY = "voxyResizeRefreshPercent";
+
+    private static boolean failed;
+    private static boolean requested;
+    private static int ticksLeft = -1;       // >= 0 while the other state is in effect
+    private static boolean windowMode;
 
     private static boolean shadowLookedUp;
     private static Method irisShadowActive;
@@ -33,27 +49,76 @@ public final class ResizeRefresh {
     private ResizeRefresh() {
     }
 
-    /** The frames of one renderer during which the smaller size is reported: [first, last], or null when off. */
-    public static int[] window() {
-        if (!Boolean.parseBoolean(FixesSettings.get(ENABLED_KEY, "true").trim())) {
-            return null;
+    /** "buffers", "window" or "off". */
+    private static String mode() {
+        String value = FixesSettings.get(MODE_KEY, "buffers").trim().toLowerCase(java.util.Locale.ROOT);
+        return switch (value) {
+            case "window" -> "window";
+            case "off", "false" -> "off";
+            default -> "buffers";
+        };
+    }
+
+    /** Frames a new renderer draws before it asks for the refresh, or -1 when the refresh is off. */
+    public static int delayFrames() {
+        return failed || "off".equals(mode()) ? -1 : number(DELAY_KEY, 30, 1, 100_000);
+    }
+
+    /** Called by a Voxy renderer when it has drawn its first frames. The refresh itself runs at the next tick. */
+    public static void request() {
+        requested = true;
+    }
+
+    /** Called at the start of every client tick (between two frames). */
+    public static void tick(Minecraft mc) {
+        if (failed) {
+            return;
         }
-        int first = number(DELAY_KEY, 30, 1, 100_000) + 1;
-        return new int[] {first, first + number(FRAMES_KEY, 3, 1, 1_000) - 1};
+        try {
+            if (ticksLeft >= 0) {
+                if (ticksLeft-- == 0) {
+                    back(mc);
+                }
+                return;
+            }
+            if (!requested) {
+                return;
+            }
+            requested = false;
+            String mode = mode();
+            if (mc.level == null || "off".equals(mode)) {
+                return;
+            }
+            windowMode = "window".equals(mode);
+            int ticks = number(TICKS_KEY, windowMode ? 10 : 2, 1, 200);
+            if (windowMode) {
+                ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
+                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: fullscreen toggled, toggling back in {} tick(s)", ticks);
+            } else {
+                Window window = mc.getWindow();
+                Window.FramebufferSize real = window.queryFramebufferSize();
+                int height = Math.max(1, real.height() * number(PERCENT_KEY, 50, 1, 99) / 100);
+                ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(real.width(), height);
+                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
+                        real.width(), height, real.width(), real.height(), ticks);
+            }
+            ticksLeft = ticks - 1;
+        } catch (RuntimeException | LinkageError e) {
+            failed = true;
+            ticksLeft = -1;
+            VanillaFinestFixes.LOGGER.warn("Voxy resize refresh failed; it is off until the game is restarted", e);
+        }
     }
 
-    /** The size to report instead of the real one. */
-    public static int smaller(int size, int percent) {
-        return Math.max(1, size * percent / 100);
-    }
-
-    public static int percent() {
-        return number(PERCENT_KEY, 50, 1, 99);
-    }
-
-    public static void logStart(int width, int height, int smallWidth, int smallHeight, int frames) {
-        VanillaFinestFixes.LOGGER.info("Voxy resize refresh: new renderer, reporting {}x{} instead of {}x{} for {} frame(s)",
-                smallWidth, smallHeight, width, height, frames);
+    private static void back(Minecraft mc) {
+        if (windowMode) {
+            ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
+        } else {
+            Window window = mc.getWindow();
+            Window.FramebufferSize real = window.queryFramebufferSize();
+            ((WindowInvoker) (Object) window).vanillaFinest$onFramebufferResize(real.width(), real.height());
+        }
+        VanillaFinestFixes.LOGGER.info("Voxy resize refresh: done");
     }
 
     /** True while Iris draws its shadow pass (Voxy sets up a separate viewport for it, with the shadow map's size). */

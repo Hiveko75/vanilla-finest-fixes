@@ -146,13 +146,20 @@ the uniforms once ("Voxy shader fix: …").
 Complementary Unbound + Euphoria Patches) a newly created Voxy renderer, after joining a world, after a
 shader reload, or after Voxy or its rendering was switched off and on, needs about 2.3 ms of GPU time for
 its opaque pass. The same quads take about 0.6 ms once the window was resized and resized back (leaving
-and re-entering fullscreen). The cause is not known. Every new Voxy renderer now sees such a resize once:
-after its first 30 frames, its viewport is reported at half size for 3 frames and then at the real size
-again, which makes Voxy replace its screen-sized buffers. During those 3 frames Voxy draws its distant
-terrain at the smaller size. The log says "Voxy resize refresh: new renderer, …" each time.
-Settings in `config/vanilla-finest-fixes.properties`: `voxyResizeRefresh=false` switches it off,
-`voxyResizeRefreshDelayFrames` (30), `voxyResizeRefreshFrames` (3) and `voxyResizeRefreshPercent` (50)
-change the three numbers.
+and re-entering fullscreen). The cause is not known, and telling only Voxy about another size did not help.
+So after a new Voxy renderer has drawn its first 30 frames, the whole game is taken through a resize once.
+`voxyResizeRefresh` in `config/vanilla-finest-fixes.properties` chooses how:
+
+- `buffers` (default): the game is told that its framebuffer is half as high, through the method the window
+  itself uses when its size changes, and 2 ticks later it is told the real size again. The game, Iris, Voxy
+  and the other mods resize their buffers twice, as with F11; the window is not touched. While the other
+  size is in effect the picture fills only part of the window.
+- `window`: fullscreen is really toggled and toggled back after 10 ticks, which is what F11 twice does.
+- `off`.
+
+`voxyResizeRefreshDelayFrames` (30), `voxyResizeRefreshTicks` (2, or 10 with `window`) and
+`voxyResizeRefreshPercent` (50, the other height in percent, `buffers` only) change the numbers. The log
+says "Voxy resize refresh: …" each time.
 
 ## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
