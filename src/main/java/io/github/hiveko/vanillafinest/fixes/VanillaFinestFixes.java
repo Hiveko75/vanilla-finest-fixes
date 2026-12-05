@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
  * <ul>
  *   <li><b>Iris</b> (iris/): turns Improved Transparency (Fabulous graphics on 1.21.1) back on when
  *       shaders are disabled, if Iris turned it off for them; on 26.3 also the enchantment glint
- *       crash fix and the shader refresh for Iris 1.11.7. Mixins only (see {@link MixinPlugin}).</li>
+ *       crash fix for Iris 1.11.7. Mixins only (see {@link MixinPlugin}).</li>
  *   <li><b>Better Clouds</b> (clouds/): toggle key, automatic Mellow cloud preset, Voxy cloud depth.
  *       Started here when Better Clouds and Fabric API are installed.</li>
  *   <li><b>Elytra Contrails</b> (elytratrails/): skips trail sampling for players and entities whose
@@ -56,10 +56,6 @@ public class VanillaFinestFixes implements ClientModInitializer {
             } else {
                 LOGGER.info("Iris module active");
             }
-        }
-
-        if (check("Iris shader refresh", "iris.refresh")) {
-            LOGGER.info("Iris shader refresh module active (a shader built in one go is released and built again once in the world)");
         }
 
         if (check("Better Clouds", "betterclouds")) {

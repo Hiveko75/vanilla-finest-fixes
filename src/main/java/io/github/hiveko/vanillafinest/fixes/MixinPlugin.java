@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /**
  * Applies each module's mixins only when the mod it belongs to is installed in a version the module was
  * made for ({@link ModuleCheck}): mixin.iris.* needs Iris (GlintTexturesMixin: the Iris version with the
- * glint bug; ShaderRefreshMixin: the Iris version the shader refresh was tested with), mixin.voxy.* Voxy, mixin.elytratrails.* Elytra Contrails, mixin.touchnmotion.* Touch'n
+ * glint bug), mixin.voxy.* Voxy, mixin.elytratrails.* Elytra Contrails, mixin.touchnmotion.* Touch'n
  * Motion, mixin.atmospherics.* Atmospherics, mixin.eso.* Enchanted's Sodium Options, mixin.headbrowser.*
  * Head Browser, mixin.flashback.* Flashback (not with Flashback Settings), mixin.skinshuffle.* Skin Shuffle,
  * mixin.cullleaves.* Cull Leaves and mixin.betterclouds.* Better Clouds (26.2: Better Clouds 1.14). Otherwise they are skipped, so nothing fails at startup.
@@ -41,7 +41,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
     /** The {@link ModuleCheck} key a mixin belongs to, or null for mixins that always apply. */
     static String moduleKey(String mixinClassName) {
         if (mixinClassName.endsWith(".mixin.iris.GlintTexturesMixin")) return "iris.glint";
-        if (mixinClassName.endsWith(".mixin.iris.ShaderRefreshMixin")) return "iris.refresh";
         if (mixinClassName.contains(".mixin.iris.")) return "iris";
         if (mixinClassName.contains(".mixin.elytratrails.")) return "elytratrails";
         if (mixinClassName.contains(".mixin.touchnmotion.")) return "touch_n_motion";
