@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * glint bug), mixin.voxy.* Voxy, mixin.elytratrails.* Elytra Contrails, mixin.touchnmotion.* Touch'n
  * Motion, mixin.atmospherics.* Atmospherics, mixin.eso.* Enchanted's Sodium Options, mixin.headbrowser.*
  * Head Browser, mixin.flashback.* Flashback (not with Flashback Settings), mixin.skinshuffle.* Skin Shuffle,
- * mixin.cullleaves.* Cull Leaves and mixin.betterclouds.* Better Clouds (26.2: Better Clouds 1.14). Otherwise they are skipped, so nothing fails at startup.
+ * mixin.cullleaves.* Cull Leaves, mixin.skyboxify.* Skyboxify and mixin.betterclouds.* Better Clouds (26.2: Better Clouds 1.14). Otherwise they are skipped, so nothing fails at startup.
  *
  * <p>The translation modules (hard-coded texts, data pack texts, shader menu texts, Gnetum, Extreme Sound
  * Muffler, the editors) are in Vanilla Finest Translations.
@@ -53,6 +53,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.flashback.")) return "flashback";
         if (mixinClassName.contains(".mixin.skinshuffle.")) return "skinshuffle";
         if (mixinClassName.contains(".mixin.cullleaves.")) return "cullleaves";
+        if (mixinClassName.contains(".mixin.skyboxify.")) return "skyboxify";
         if (mixinClassName.endsWith(".mixin.weather.SodiumWeatherRangeMixin")) return "sodium.weather";
         return null;
     }

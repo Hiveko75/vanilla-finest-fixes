@@ -14,6 +14,12 @@
   the code after a report that the refresh did not help when the shader was switched on in a running world;
   whether this was the cause there is not known, and it is not tested in game.
 
+- **Skyboxify module (26.3, Skyboxify 3.4):** with a shader pack on, the sky layers of Skyboxify (for example
+  Esperial End Sky) are now drawn by the shader pack's sky program. Before, Skyboxify fetched its pipeline
+  before Iris takes over the shaders for the frame, so the layers were drawn with Skyboxify's own shader into
+  the shader pack's colour buffer. With Mellow the Esperial End sky came out about three times as bright as
+  without a shader, and the pack's Skybox Brightness setting had no effect on it. Not yet tested in game.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

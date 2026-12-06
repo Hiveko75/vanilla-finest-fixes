@@ -91,6 +91,10 @@ public class VanillaFinestFixes implements ClientModInitializer {
             LOGGER.info("Cull Leaves module active (inner-leaf check without temporary objects)");
         }
 
+        if (check("Skyboxify", "skyboxify")) {
+            LOGGER.info("Skyboxify module active (its sky layers are drawn by the shader pack when one is on)");
+        }
+
         if (check("Skin Shuffle", "skinshuffle")) {
             LOGGER.info("Skin Shuffle module active (preview head follows the mouse with an animated player model)");
         }

@@ -24,7 +24,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1, 1.4.2), Cull Leaves (4.1.2) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1, 1.4.2), Cull Leaves (4.1.2), Skyboxify (3.4, 26.3) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
@@ -209,6 +209,25 @@ away by itself; this does not depend on it. The same leaves are hidden as before
 that the face test now gets the neighbour's own position (Cull Leaves passed the leaf's), which matters
 only for blocks whose shape depends on where they stand.
 
+## Skyboxify module (needs Skyboxify 3.4; 26.3)
+
+With a shader pack on, Skyboxify's sky layers (OptiFine-format skyboxes from resource packs, such as Esperial End
+Sky) were not drawn by the shader pack. Skyboxify tells Iris that its sky pipelines belong to the pack's textured
+sky program, but it fetches the compiled pipeline while the sky is extracted and keeps it until it draws. Iris
+swaps a pipeline for the pack's program at that request, and only while the level is being drawn, which is later.
+So Skyboxify always got its own plain shader, and its layers went into the shader pack's colour buffer as they
+are: not converted to the pack's light values, without the pack's skybox settings, and unknown to the pack as
+sky layers.
+
+Seen with Mellow and Esperial End Sky: the End sky was about three times as bright as without a shader. On two
+screenshots of the same view, the colours with the shader equal the colours without it put through Mellow's
+exposure and tonemap (18 channel values, each within 6 of 255).
+
+The module remembers which pipeline each compiled pipeline was made from, and when Skyboxify sets the compiled
+pipeline for drawing, it asks the game again. With a shader pack the answer is then the pack's program; without
+one it is the same object as before. The log says "Skyboxify module: sky layers are drawn with the shader
+pack's program" the first time that happens. Not yet tested in game.
+
 ## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
@@ -268,7 +287,7 @@ the delayed fullscreen of Cubes Without Borders).
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |

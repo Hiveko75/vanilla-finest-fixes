@@ -21,7 +21,8 @@
     "skinshuffle.OpenCarouselButtonMixin",
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
-    "cullleaves.CullLeavesClientMixin"
+    "cullleaves.CullLeavesClientMixin",
+    "skyboxify.SkyFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
