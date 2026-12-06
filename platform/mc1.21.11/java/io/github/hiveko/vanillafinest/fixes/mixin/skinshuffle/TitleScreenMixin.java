@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Keeps Skin Shuffle's title screen button level with the bottom row of buttons ({@link TitleRow}).
  * Checked while the screen is drawn, not when it is built, so it also holds when another mod moves the
- * rows after the screen was built. Skin Shuffle module (26.3).
+ * rows after the screen was built. Skin Shuffle module (1.21.11).
  */
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
@@ -20,7 +20,7 @@ public abstract class TitleScreenMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "extractRenderState", at = @At("HEAD"), require = 0)
+    @Inject(method = "render", at = @At("HEAD"), require = 0)
     private void vanillaFinest$alignSkinShuffle(CallbackInfo ci) {
         TitleRow.align(this.children());
     }

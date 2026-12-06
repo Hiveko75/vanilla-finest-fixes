@@ -16,6 +16,12 @@
     "betterclouds.VoxyCloudProjectionMixin",
     "betterclouds.PresetListMixin",
     "flashback.FlashbackIconBarMixin",
+    "skinshuffle.PictureInPictureRendererMixin",
+    "skinshuffle.EmfHeadAnglesMixin",
+    "skinshuffle.TitleScreenMixin",
+    "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPresetManagerMixin",
+    "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin"
   ],
   "injectors": {

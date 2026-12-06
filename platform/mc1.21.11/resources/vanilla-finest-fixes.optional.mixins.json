@@ -9,7 +9,13 @@
     "headbrowser.BrowseScreenMixin",
     "headbrowser.HeadBrowserConfigMixin",
     "weather.OptionsWeatherRadiusMixin",
-    "weather.SodiumWeatherRangeMixin"
+    "weather.SodiumWeatherRangeMixin",
+    "skinshuffle.PictureInPictureRendererMixin",
+    "skinshuffle.EmfHeadAnglesMixin",
+    "skinshuffle.TitleScreenMixin",
+    "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPresetManagerMixin",
+    "skinshuffle.SkinCustomizationTabMixin"
   ],
   "injectors": {
     "defaultRequire": 1

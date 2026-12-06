@@ -10,6 +10,12 @@
     "headbrowser.HeadBrowserConfigMixin",
     "weather.OptionsWeatherRadiusMixin",
     "weather.SodiumWeatherRangeMixin",
+    "skinshuffle.PictureInPictureRendererMixin",
+    "skinshuffle.EmfHeadAnglesMixin",
+    "skinshuffle.TitleScreenMixin",
+    "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPresetManagerMixin",
+    "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin"
   ],
   "injectors": {

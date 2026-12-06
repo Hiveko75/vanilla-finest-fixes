@@ -202,7 +202,7 @@ away by itself; this does not depend on it. The same leaves are hidden as before
 that the face test now gets the neighbour's own position (Cull Leaves passed the leaf's), which matters
 only for blocks whose shape depends on where they stand.
 
-## Skin Shuffle module (needs Skin Shuffle 2.14; 26.3)
+## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
 Shuffle's preview (title screen, pause menu, its own screens) looked straight ahead instead of following
@@ -226,6 +226,11 @@ number on their edit screen, and new skins get none. The module numbers the firs
 order of Skin Shuffle's list, every time Skin Shuffle saves or loads the list, so the keys follow the list
 when skins are added, deleted or moved. Skins after the ninth have no number. On a skin's edit screen the key button
 is greyed out and only shows the key; its tooltip says that the number follows the skin's place in the list.
+
+The four jars do the same. The places the module hooks into exist in all four Skin Shuffle versions (checked in
+the jars; in 2.13 and 2.11 that code is the same as in 2.14). On 26.1.2 and 1.21.11 the game's own method the
+preview is watched through has one argument less; on 1.21.11 the title screen is drawn by `render`, and the
+hooks inside Skin Shuffle's code are written with the game's intermediary names. Tested in game on 26.3 only.
 
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
@@ -257,9 +262,9 @@ the delayed fullscreen of Cubes Without Borders).
 | File | Minecraft | Modules |
 |---|---|---|
 | `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
 | `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO |
 
 The mod declares that it provides `better-clouds-toggle`, `iris-glint-fix`,

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Skin Shuffle module also in the 26.2, 26.1.2 and 1.21.11 jars** (Skin Shuffle 2.13, 2.11 and 2.10): the
+  preview's head follows the mouse with an animated player model and does not shiver, the title screen button
+  is level with the bottom row, the player stands closer to the button, and the first nine skins get the
+  quick-change keys 1 to 9. Same code as on 26.3; not yet tested in game on these versions.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
