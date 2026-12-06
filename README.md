@@ -159,9 +159,16 @@ So after a new Voxy renderer has drawn its first 30 frames, the whole game is ta
 - `window`: fullscreen is really toggled and toggled back after 10 ticks, which is what F11 twice does.
 - `off`.
 
-`voxyResizeRefreshDelayFrames` (30), `voxyResizeRefreshTicks` (1, or 10 with `window`) and
-`voxyResizeRefreshPixels` (1, how many pixel rows lower the other height is, `buffers` only) change the numbers. The log
-says "Voxy resize refresh: …" each time.
+`voxyResizeRefreshDelayFrames` (30), `voxyResizeRefreshTicks` (1, or 10 with `window`),
+`voxyResizeRefreshPixels` (1, how many pixel rows lower the other height is, `buffers` only) and
+`voxyResizeRefreshFrames` (3, `buffers` only) change the numbers. The log says "Voxy resize refresh: …" each time.
+
+With `buffers` the real size is reported again only when the ticks are over and Voxy has drawn that many frames
+at the other size (not yet in the released 1.0.0 jar, which waits for the tick alone). The game runs all ticks
+that are due and then draws one frame, so after a frame longer than 50 ms two ticks follow each other with no
+frame between them; a refresh that waits one tick would then report both sizes before anything was drawn and
+resize nothing. The "done" line says how many frames Voxy drew at the other size; if it drew too few within 40
+ticks, the real size is reported anyway and the line is a warning.
 
 ## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 

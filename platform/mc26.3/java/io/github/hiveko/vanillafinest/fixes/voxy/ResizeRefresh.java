@@ -32,20 +32,39 @@ import net.minecraft.client.Minecraft;
  *   <li>{@code off}.</li>
  * </ul>
  * Other settings: {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws first, default 30),
- * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 1, with {@code window} 10) and
- * {@code voxyResizeRefreshPixels} (how many pixel rows lower the other height is, default 1; {@code buffers} only).
+ * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 1, with {@code window} 10),
+ * {@code voxyResizeRefreshPixels} (how many pixel rows lower the other height is, default 1; {@code buffers} only)
+ * and {@code voxyResizeRefreshFrames} (frames Voxy has to draw at the other size before the real size is
+ * reported again, default 3; {@code buffers} only).
+ *
+ * <p>Why frames are counted as well: the game runs every client tick that is due and then draws one frame
+ * ({@code Minecraft.runTick}). After a frame that took longer than a tick (50 ms), two ticks run one after the
+ * other with no frame between them. A refresh that only waits one tick would then report the other size and the
+ * real size before anything was drawn, and no buffer would be resized at all. So the real size is reported only
+ * after the ticks are over and Voxy has set up that many main-view frames with another height than before. At
+ * 60 to 90 fps one tick is 3 to 5 frames, which is the case that was tested in game; the default of 3 keeps
+ * that. If Voxy draws no such frame within {@value #GIVE_UP_TICKS} ticks (its rendering was switched off, or
+ * its render scale hides a one-row change), the real size is reported anyway and the log says so.
  */
 public final class ResizeRefresh {
     private static final String MODE_KEY = "voxyResizeRefresh";
     private static final String DELAY_KEY = "voxyResizeRefreshDelayFrames";
     private static final String TICKS_KEY = "voxyResizeRefreshTicks";
     private static final String PIXELS_KEY = "voxyResizeRefreshPixels";
+    private static final String FRAMES_KEY = "voxyResizeRefreshFrames";
+    private static final int GIVE_UP_TICKS = 40;
 
     private static boolean failed;
     private static boolean requested;
     private static int ticksLeft = -1;       // >= 0 while the other state is in effect
     private static boolean windowMode;
     private static boolean keepGui;          // true while this class reports a framebuffer size to the game
+
+    private static int voxyHeight = -1;      // height Voxy set up its last main-view frame with, outside a refresh
+    private static int heightBefore = -1;    // that height when the other size was reported
+    private static int framesNeeded;         // frames Voxy has to draw at another height before the size goes back
+    private static int framesSeen;
+    private static int waited;               // ticks waited for those frames after the ticks were over
 
     private static boolean shadowLookedUp;
     private static Method irisShadowActive;
@@ -86,6 +105,25 @@ public final class ResizeRefresh {
         }
     }
 
+    /** True while the other size is reported in {@code buffers} mode: Voxy's frames are counted then. */
+    public static boolean holding() {
+        return ticksLeft >= 0 && !windowMode;
+    }
+
+    /**
+     * Called by a Voxy renderer for every main-view frame it sets up while it still counts its first frames or
+     * while {@link #holding()} is true, with the height it was given for that frame.
+     */
+    public static void voxyFrame(int height) {
+        if (holding()) {
+            if (height != heightBefore) {
+                framesSeen++;
+            }
+        } else {
+            voxyHeight = height;
+        }
+    }
+
     /** Called by a Voxy renderer when it has drawn its first frames. The refresh itself runs at the next tick. */
     public static void request() {
         requested = true;
@@ -98,9 +136,17 @@ public final class ResizeRefresh {
         }
         try {
             if (ticksLeft >= 0) {
-                if (ticksLeft-- == 0) {
-                    back(mc);
+                if (ticksLeft > 0) {
+                    ticksLeft--;
+                    return;
                 }
+                // The ticks are over. Without a frame at the other size nothing has been resized yet, so wait
+                // for Voxy's frames (see the class comment), but not for ever.
+                if (!windowMode && framesSeen < framesNeeded && mc.level != null && waited++ < GIVE_UP_TICKS) {
+                    return;
+                }
+                ticksLeft = -1;
+                back(mc);
                 return;
             }
             if (!requested) {
@@ -123,10 +169,14 @@ public final class ResizeRefresh {
                 if (height == real.height()) {
                     return;     // a framebuffer one pixel high: there is no other height to report
                 }
+                heightBefore = voxyHeight;
+                framesNeeded = number(FRAMES_KEY, 3, 0, 1000);
                 report(window, real.width(), height);
-                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
-                        real.width(), height, real.width(), real.height(), ticks);
+                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s) and {} frame(s)",
+                        real.width(), height, real.width(), real.height(), ticks, framesNeeded);
             }
+            framesSeen = 0;
+            waited = 0;
             ticksLeft = ticks - 1;
         } catch (RuntimeException | LinkageError e) {
             failed = true;
@@ -138,12 +188,18 @@ public final class ResizeRefresh {
     private static void back(Minecraft mc) {
         if (windowMode) {
             ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
-        } else {
-            Window window = mc.getWindow();
-            Window.FramebufferSize real = window.queryFramebufferSize();
-            report(window, real.width(), real.height());
+            VanillaFinestFixes.LOGGER.info("Voxy resize refresh: done");
+            return;
         }
-        VanillaFinestFixes.LOGGER.info("Voxy resize refresh: done");
+        Window window = mc.getWindow();
+        Window.FramebufferSize real = window.queryFramebufferSize();
+        report(window, real.width(), real.height());
+        if (framesSeen >= framesNeeded) {
+            VanillaFinestFixes.LOGGER.info("Voxy resize refresh: done, Voxy drew {} frame(s) at the other size", framesSeen);
+        } else {
+            VanillaFinestFixes.LOGGER.warn("Voxy resize refresh: done, but Voxy drew only {} of {} frame(s) at the other size "
+                    + "(waited {} extra tick(s)); the refresh may have had no effect", framesSeen, framesNeeded, waited);
+        }
     }
 
     /** True while Iris draws its shadow pass (Voxy sets up a separate viewport for it, with the shadow map's size). */

@@ -7,6 +7,13 @@
   is level with the bottom row, the player stands closer to the button, and the first nine skins get the
   quick-change keys 1 to 9. Same code as on 26.3; not yet tested in game on these versions.
 
+- **Voxy resize refresh (26.3):** the other size now stays until Voxy has drawn 3 frames with it
+  (`voxyResizeRefreshFrames`), not only for one tick. When a frame took longer than a tick, the game ran two
+  ticks in a row and the refresh reported both sizes before a frame was drawn, so nothing was resized although
+  the log said "done". The "done" line now says how many frames Voxy drew at the other size. Found by reading
+  the code after a report that the refresh did not help when the shader was switched on in a running world;
+  whether this was the cause there is not known, and it is not tested in game.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
