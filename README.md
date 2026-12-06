@@ -168,6 +168,8 @@ log): `colour` gives every colour buffer of the Iris pipeline new storage at its
 game's main render target again; `reattach` attaches the colour buffers to Voxy's two framebuffers again;
 `surface` has the window surface configured again; `nosampler` does no one-off step, it takes the depth texture
 of the framebuffer Voxy is drawing into off the shader's sampler units.
+The values can be joined with "+", also with the resize itself (`nosampler+buffers`, `colour+buffers`); the resize
+then follows the test steps after `voxyResizeRefreshGapTicks` ticks (20).
 
 ## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
