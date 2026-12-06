@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Voxy thick fog fade (26.3, Voxy 0.2.20, no shader pack):** where the normal fog hides Voxy's distant terrain
-  completely (rain, a sandstorm, a foggy biome), the terrain now fades into the sky instead of standing as flat
-  fog-coloured shapes against it. `voxyThickFogFade` (`on`, `off`) in `config/vanilla-finest-fixes.properties`.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

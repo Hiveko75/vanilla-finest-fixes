@@ -163,15 +163,6 @@ So after a new Voxy renderer has drawn its first 30 frames, the whole game is ta
 `voxyResizeRefreshPixels` (1, how many pixel rows lower the other height is, `buffers` only) change the numbers. The log
 says "Voxy resize refresh: …" each time.
 
-**Thick fog fade (26.3, Voxy 0.2.20 only, no shader pack):** Voxy mixes its distant terrain towards the fog colour
-in its last step. In thick fog (rain, a sandstorm, a foggy biome) the far terrain ends up in the flat fog colour and
-stands as flat shapes against the sky, which has another colour. This module adds two lines to that one Voxy shader
-(`voxy:post/blit_texture_depth_cutout.frag`): the last tenth of the fog also makes the terrain transparent, so the sky
-behind shows, and fully faded pixels are left out so they do not hide clouds. Voxy never lets its fog get thicker than
-it is at about 550 blocks (or the render distance times 1.73), so with fog that ends far away nothing changes.
-`voxyThickFogFade` in `config/vanilla-finest-fixes.properties`: `on` (default) or `off`, read when Voxy builds its
-renderer. The log says "Voxy thick fog fade: …" once.
-
 ## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
 Enchanted's Sodium Options draws its option tooltips itself, in its own box beside the option list. This
