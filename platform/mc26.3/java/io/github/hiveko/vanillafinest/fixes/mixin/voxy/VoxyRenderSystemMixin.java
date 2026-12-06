@@ -40,7 +40,7 @@ public abstract class VoxyRenderSystemMixin {
         }
         if (++this.vanillaFinest$frames > this.vanillaFinest$delay) {
             this.vanillaFinest$done = true;
-            ResizeRefresh.request(this);
+            ResizeRefresh.request();
         }
     }
 }

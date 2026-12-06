@@ -34,27 +34,17 @@ import net.minecraft.client.Minecraft;
  * Other settings: {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws first, default 30),
  * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 1, with {@code window} 10) and
  * {@code voxyResizeRefreshPixels} (how many pixel rows lower the other height is, default 1; {@code buffers} only).
- *
- * <p>For finding the cause there are test values of {@code voxyResizeRefresh} that do one part of a resize in
- * place of the resize: {@code colour}, {@code depth}, {@code reattach}, {@code surface} and {@code nosampler}
- * ({@link RefreshTests}). They can be joined with each other and with the resize by "+", for example
- * {@code nosampler+buffers}; the resize then follows the test steps after {@code voxyResizeRefreshGapTicks}
- * ticks (default 20).
  */
 public final class ResizeRefresh {
     private static final String MODE_KEY = "voxyResizeRefresh";
     private static final String DELAY_KEY = "voxyResizeRefreshDelayFrames";
     private static final String TICKS_KEY = "voxyResizeRefreshTicks";
     private static final String PIXELS_KEY = "voxyResizeRefreshPixels";
-    private static final String GAP_KEY = "voxyResizeRefreshGapTicks";
 
     private static boolean failed;
     private static boolean requested;
     private static int ticksLeft = -1;       // >= 0 while the other state is in effect
-    private static int gapLeft = -1;         // >= 0 between a test step and the resize that follows it
     private static boolean windowMode;
-    private static boolean noSampler;        // test value "nosampler" is set (read when a renderer draws its first frame)
-    private static java.lang.ref.WeakReference<Object> renderer = new java.lang.ref.WeakReference<>(null);
     private static boolean keepGui;          // true while this class reports a framebuffer size to the game
 
     private static boolean shadowLookedUp;
@@ -63,50 +53,19 @@ public final class ResizeRefresh {
     private ResizeRefresh() {
     }
 
-    /**
-     * The steps named by the setting, in the order given: "buffers" or "window" (the resize), "off", and the test
-     * steps "colour", "depth", "reattach", "surface", "nosampler". Several can be joined with "+", for example
-     * {@code nosampler+buffers} or {@code colour+buffers}. Unknown words are ignored; nothing valid means "buffers".
-     */
-    private static java.util.List<String> steps() {
-        java.util.List<String> steps = new java.util.ArrayList<>();
-        for (String word : FixesSettings.get(MODE_KEY, "buffers").toLowerCase(java.util.Locale.ROOT).split("[+,\\s]+")) {
-            String step = switch (word) {
-                case "buffers", "window", "depth", "reattach", "surface", "nosampler" -> word;
-                case "colour", "color" -> "colour";
-                case "off", "false" -> "off";
-                default -> null;
-            };
-            if (step != null && !steps.contains(step)) {
-                steps.add(step);
-            }
-        }
-        if (steps.isEmpty()) {
-            steps.add("buffers");
-        }
-        return steps;
+    /** "buffers", "window" or "off". */
+    private static String mode() {
+        String value = FixesSettings.get(MODE_KEY, "buffers").trim().toLowerCase(java.util.Locale.ROOT);
+        return switch (value) {
+            case "window" -> "window";
+            case "off", "false" -> "off";
+            default -> "buffers";
+        };
     }
 
-    /** Frames a new renderer draws before it asks for the refresh, or -1 when there is no one-off step. */
+    /** Frames a new renderer draws before it asks for the refresh, or -1 when the refresh is off. */
     public static int delayFrames() {
-        java.util.List<String> steps = steps();
-        boolean wasNoSampler = noSampler;
-        noSampler = steps.contains("nosampler");
-        if (noSampler && !wasNoSampler) {
-            VanillaFinestFixes.LOGGER.info("Voxy resize refresh test 'nosampler' is on: Voxy's own depth textures are taken off the sampler units while it draws into them");
-        }
-        boolean oneOff = steps.stream().anyMatch(step -> !"nosampler".equals(step) && !"off".equals(step));
-        return failed || !oneOff ? -1 : number(DELAY_KEY, 30, 1, 100_000);
-    }
-
-    /** True while the test value "nosampler" is set. */
-    public static boolean noSampler() {
-        return noSampler;
-    }
-
-    /** Test "nosampler", called by Voxy's shader pipeline after it bound a framebuffer and the samplers. */
-    public static void unbindOwnDepth(Object pipeline, boolean translucentPass) {
-        RefreshTests.unbindOwnDepth(pipeline, translucentPass);
+        return failed || "off".equals(mode()) ? -1 : number(DELAY_KEY, 30, 1, 100_000);
     }
 
     /**
@@ -128,8 +87,7 @@ public final class ResizeRefresh {
     }
 
     /** Called by a Voxy renderer when it has drawn its first frames. The refresh itself runs at the next tick. */
-    public static void request(Object voxyRenderSystem) {
-        renderer = new java.lang.ref.WeakReference<>(voxyRenderSystem);
+    public static void request() {
         requested = true;
     }
 
@@ -145,63 +103,36 @@ public final class ResizeRefresh {
                 }
                 return;
             }
-            if (gapLeft >= 0) {
-                if (gapLeft-- == 0 && mc.level != null) {
-                    resize(mc);
-                }
-                return;
-            }
             if (!requested) {
                 return;
             }
             requested = false;
-            java.util.List<String> steps = steps();
-            if (mc.level == null) {
+            String mode = mode();
+            if (mc.level == null || "off".equals(mode)) {
                 return;
             }
-            boolean ranTest = false;
-            for (String step : steps) {
-                if (RefreshTests.isOneOff(step)) {
-                    RefreshTests.run(step, mc, renderer.get());
-                    ranTest = true;
-                }
-            }
-            windowMode = steps.contains("window");
-            if (!windowMode && !steps.contains("buffers")) {
-                return;
-            }
-            int gap = ranTest ? number(GAP_KEY, 20, 0, 1200) : 0;     // frames are drawn between a test step and the resize
-            if (gap > 0) {
-                gapLeft = gap - 1;
+            windowMode = "window".equals(mode);
+            int ticks = number(TICKS_KEY, windowMode ? 10 : 1, 1, 200);
+            if (windowMode) {
+                ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
+                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: fullscreen toggled, toggling back in {} tick(s)", ticks);
             } else {
-                resize(mc);
+                Window window = mc.getWindow();
+                Window.FramebufferSize real = window.queryFramebufferSize();
+                int height = Math.max(1, real.height() - number(PIXELS_KEY, 1, 1, 100_000));
+                if (height == real.height()) {
+                    return;     // a framebuffer one pixel high: there is no other height to report
+                }
+                report(window, real.width(), height);
+                VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
+                        real.width(), height, real.width(), real.height(), ticks);
             }
+            ticksLeft = ticks - 1;
         } catch (RuntimeException | LinkageError e) {
             failed = true;
             ticksLeft = -1;
-            gapLeft = -1;
             VanillaFinestFixes.LOGGER.warn("Voxy resize refresh failed; it is off until the game is restarted", e);
         }
-    }
-
-    /** Starts the resize: the framebuffer is reported one row lower, or fullscreen is toggled. */
-    private static void resize(Minecraft mc) {
-        int ticks = number(TICKS_KEY, windowMode ? 10 : 1, 1, 200);
-        if (windowMode) {
-            ((MinecraftInvoker) mc).vanillaFinest$toggleFullscreen();
-            VanillaFinestFixes.LOGGER.info("Voxy resize refresh: fullscreen toggled, toggling back in {} tick(s)", ticks);
-        } else {
-            Window window = mc.getWindow();
-            Window.FramebufferSize real = window.queryFramebufferSize();
-            int height = Math.max(1, real.height() - number(PIXELS_KEY, 1, 1, 100_000));
-            if (height == real.height()) {
-                return;     // a framebuffer one pixel high: there is no other height to report
-            }
-            report(window, real.width(), height);
-            VanillaFinestFixes.LOGGER.info("Voxy resize refresh: buffers at {}x{} instead of {}x{} for {} tick(s)",
-                    real.width(), height, real.width(), real.height(), ticks);
-        }
-        ticksLeft = ticks - 1;
     }
 
     private static void back(Minecraft mc) {
