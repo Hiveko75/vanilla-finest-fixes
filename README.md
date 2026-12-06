@@ -250,13 +250,15 @@ loaded while the game is in a window runs at about 61 to 66 fps once fullscreen 
 fullscreen reaches 88. Pressing F11 again does not change that. Resizing the window by hand after the world has
 loaded does, and fullscreen is then as fast as after a fullscreen start; resizing it before the world loads does
 not help. The cause is not known. So 40 ticks after a world is on screen, while the game is in a plain window, the
-real window is made one pixel row lower for 2 ticks and then set back.
+real window is made one pixel row lower and stays that way; fullscreen has to be entered from the changed size
+(setting the old size back at once did not help). The next world load takes the row back, so the window does not
+shrink.
 
-`windowResizeRefresh` in `config/vanilla-finest-fixes.properties`: `on` (default), `keep` (the window stays at the
-changed size) or `off`; `windowResizeRefreshDelayTicks` (40), `windowResizeRefreshTicks` (2) and
-`windowResizeRefreshPixels` (1) change the numbers. Nothing is done in fullscreen or in a borderless, maximized or
-minimized window. The log says "Window resize refresh: …" each time. It does not help when fullscreen is entered
-before the world loads (the delayed fullscreen of Cubes Without Borders).
+`windowResizeRefresh` in `config/vanilla-finest-fixes.properties`: `on` (default) or `off`;
+`windowResizeRefreshDelayTicks` (40) and `windowResizeRefreshPixels` (1) change the numbers. Nothing is done in
+fullscreen or in a borderless, maximized or minimized window. The log says "Window resize refresh: …" each time.
+It does not help when the world is loaded in fullscreen in a game that was started in a window (for example with
+the delayed fullscreen of Cubes Without Borders).
 
 ## Files
 
