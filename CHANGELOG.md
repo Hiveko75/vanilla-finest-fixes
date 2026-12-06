@@ -1,13 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Window resize refresh (26.3):** 40 ticks after a world is on screen, while the game is in a plain window, the
-  real window is made one pixel row lower and stays that way; the next world load takes the row back. On the test
-  system a world loaded in a window ran at 61 to 66 fps after F11 where a fullscreen start reaches 88, until the
-  window was resized after the world load. Tested: one row is enough, but fullscreen has to be entered from the
-  changed size. `windowResizeRefresh` (`on`, `off`), `windowResizeRefreshDelayTicks`, `windowResizeRefreshPixels`.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -76,6 +68,11 @@ when its mod has another version.
   `config/vanilla-finest-fixes.properties` chooses how: `buffers` (default), `window` (fullscreen is really toggled
   twice) or `off`; `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks` and `voxyResizeRefreshPixels` change
   the numbers.
+- **Window resize refresh (26.3):** 40 ticks after a world is on screen, while the game is in a plain window, the
+  real window is made one pixel row lower and stays that way; the next world load takes the row back. On the test
+  system a world loaded in a window ran at 61 to 66 fps after F11 where a fullscreen start reaches 88, until the
+  window was resized after the world load. Tested: one row is enough, but fullscreen has to be entered from the
+  changed size. `windowResizeRefresh` (`on`, `off`), `windowResizeRefreshDelayTicks`, `windowResizeRefreshPixels`.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu
