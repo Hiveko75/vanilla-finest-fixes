@@ -163,6 +163,12 @@ So after a new Voxy renderer has drawn its first 30 frames, the whole game is ta
 `voxyResizeRefreshPixels` (1, how many pixel rows lower the other height is, `buffers` only) change the numbers. The log
 says "Voxy resize refresh: …" each time.
 
+Test values, for finding the cause only (each does one part of a resize in place of the resize, and says so in the
+log): `colour` gives every colour buffer of the Iris pipeline new storage at its own size; `depth` creates the
+game's main render target again; `reattach` attaches the colour buffers to Voxy's two framebuffers again;
+`surface` has the window surface configured again; `nosampler` does no one-off step, it takes the depth texture
+of the framebuffer Voxy is drawing into off the shader's sampler units.
+
 ## Enchanted's Sodium Options module (1.4.1 and 1.4.2 on 26.3, 1.3.1 on 26.2, 1.3.2 on 26.1.2, 1.1.8 on 1.21.11)
 
 Enchanted's Sodium Options draws its option tooltips itself, in its own box beside the option list. This

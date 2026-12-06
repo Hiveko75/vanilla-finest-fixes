@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Voxy resize refresh (26.3):** test values for `voxyResizeRefresh` that do one part of a resize in place of the
+  resize, to find out which part ends Voxy's slow state: `colour`, `depth`, `reattach`, `surface`, `nosampler`
+  (described in the README). Not for normal play; the default is unchanged. Not tested in game yet.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

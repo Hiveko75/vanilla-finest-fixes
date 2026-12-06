@@ -34,6 +34,10 @@ import net.minecraft.client.Minecraft;
  * Other settings: {@code voxyResizeRefreshDelayFrames} (frames a new renderer draws first, default 30),
  * {@code voxyResizeRefreshTicks} (how long the other state lasts; default 1, with {@code window} 10) and
  * {@code voxyResizeRefreshPixels} (how many pixel rows lower the other height is, default 1; {@code buffers} only).
+ *
+ * <p>For finding the cause there are test values of {@code voxyResizeRefresh} that do one part of a resize in
+ * place of the resize: {@code colour}, {@code depth}, {@code reattach}, {@code surface} and {@code nosampler}
+ * ({@link RefreshTests}).
  */
 public final class ResizeRefresh {
     private static final String MODE_KEY = "voxyResizeRefresh";
@@ -45,6 +49,8 @@ public final class ResizeRefresh {
     private static boolean requested;
     private static int ticksLeft = -1;       // >= 0 while the other state is in effect
     private static boolean windowMode;
+    private static boolean noSampler;        // test value "nosampler" is set (read when a renderer draws its first frame)
+    private static java.lang.ref.WeakReference<Object> renderer = new java.lang.ref.WeakReference<>(null);
     private static boolean keepGui;          // true while this class reports a framebuffer size to the game
 
     private static boolean shadowLookedUp;
@@ -53,19 +59,37 @@ public final class ResizeRefresh {
     private ResizeRefresh() {
     }
 
-    /** "buffers", "window" or "off". */
+    /** "buffers", "window", "off" or one of the test values. */
     private static String mode() {
         String value = FixesSettings.get(MODE_KEY, "buffers").trim().toLowerCase(java.util.Locale.ROOT);
         return switch (value) {
             case "window" -> "window";
             case "off", "false" -> "off";
+            case "colour", "color" -> "colour";
+            case "depth", "reattach", "surface", "nosampler" -> value;
             default -> "buffers";
         };
     }
 
-    /** Frames a new renderer draws before it asks for the refresh, or -1 when the refresh is off. */
+    /** Frames a new renderer draws before it asks for the refresh, or -1 when there is no one-off step. */
     public static int delayFrames() {
-        return failed || "off".equals(mode()) ? -1 : number(DELAY_KEY, 30, 1, 100_000);
+        String mode = mode();
+        boolean wasNoSampler = noSampler;
+        noSampler = "nosampler".equals(mode);
+        if (noSampler && !wasNoSampler) {
+            VanillaFinestFixes.LOGGER.info("Voxy resize refresh test 'nosampler' is on: no resize; Voxy's own depth textures are taken off the sampler units while it draws into them");
+        }
+        return failed || noSampler || "off".equals(mode) ? -1 : number(DELAY_KEY, 30, 1, 100_000);
+    }
+
+    /** True while the test value "nosampler" is set. */
+    public static boolean noSampler() {
+        return noSampler;
+    }
+
+    /** Test "nosampler", called by Voxy's shader pipeline after it bound a framebuffer and the samplers. */
+    public static void unbindOwnDepth(Object pipeline, boolean translucentPass) {
+        RefreshTests.unbindOwnDepth(pipeline, translucentPass);
     }
 
     /**
@@ -87,7 +111,8 @@ public final class ResizeRefresh {
     }
 
     /** Called by a Voxy renderer when it has drawn its first frames. The refresh itself runs at the next tick. */
-    public static void request() {
+    public static void request(Object voxyRenderSystem) {
+        renderer = new java.lang.ref.WeakReference<>(voxyRenderSystem);
         requested = true;
     }
 
@@ -108,7 +133,11 @@ public final class ResizeRefresh {
             }
             requested = false;
             String mode = mode();
-            if (mc.level == null || "off".equals(mode)) {
+            if (mc.level == null || "off".equals(mode) || "nosampler".equals(mode)) {
+                return;
+            }
+            if (RefreshTests.isOneOff(mode)) {
+                RefreshTests.run(mode, mc, renderer.get());
                 return;
             }
             windowMode = "window".equals(mode);
