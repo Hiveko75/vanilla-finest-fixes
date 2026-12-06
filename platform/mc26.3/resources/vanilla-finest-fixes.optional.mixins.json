@@ -11,6 +11,7 @@
     "voxy.MinecraftInvoker",
     "voxy.ResizeRefreshTickMixin",
     "voxy.IrisVoxyRenderPipelineMixin",
+    "window.WindowResizeRefreshTickMixin",
     "eso.TooltipRenderHelperMixin",
     "weather.OptionsWeatherRadiusMixin",
     "immersivestorms.SandstormParticlesMixin",

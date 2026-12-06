@@ -5,6 +5,11 @@
 - **Voxy resize refresh (26.3):** test values for `voxyResizeRefresh` that do one part of a resize in place of the
   resize, to find out which part ends Voxy's slow state: `colour`, `depth`, `reattach`, `surface`, `nosampler`
   (described in the README). Not for normal play; the default is unchanged. Not tested in game yet.
+- **Window resize refresh (26.3):** 40 ticks after a world is on screen, while the game is in a plain window, the
+  real window is made one pixel row lower for 2 ticks and set back. On the test system a world loaded in a window
+  ran at 61 to 66 fps after F11 where a fullscreen start reaches 88, until the window was resized by hand after the
+  world load. `windowResizeRefresh` (`on`, `keep`, `off`), `windowResizeRefreshDelayTicks`,
+  `windowResizeRefreshTicks`, `windowResizeRefreshPixels`. Not tested in game yet.
 
 ## 1.0.0
 
