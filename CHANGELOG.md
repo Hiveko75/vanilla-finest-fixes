@@ -2,11 +2,6 @@
 
 ## Unreleased
 
-- **cbbg module (26.3, cbbg 1.5 with Salt's Anti Aliasing):** FXAA, SMAA and sharpening keep cbbg's float
-  colour. Their internal targets were 8-bit, so with FXAA on the picture lost its extra colour depth before
-  cbbg's dither and the banding in dark places came back. They now take the main target's format when cbbg has
-  made it a float format. Not yet tested in game.
-
 - **Skin Shuffle module also in the 26.2, 26.1.2 and 1.21.11 jars** (Skin Shuffle 2.13, 2.11 and 2.10): the
   preview's head follows the mouse with an animated player model and does not shiver, the title screen button
   is level with the bottom row, the player stands closer to the button, and the first nine skins get the

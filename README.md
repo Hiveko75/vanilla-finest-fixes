@@ -24,8 +24,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 - Modules that change a mod's code or work around a bug of one version need that exact version:
   Elytra Contrails, Touch'n Motion (1.0.5), Voxy, Atmospherics (2.6.8), Enchanted's Sodium Options
-  (1.4.1, 1.4.2), Cull Leaves (4.1.2), Skyboxify (3.4, 26.3) and Iris' glint fix (1.11.7). The cbbg
-  module (26.3) accepts cbbg 1.5.x. When that mod is updated, the module switches itself off until it is checked against the
+  (1.4.1, 1.4.2), Cull Leaves (4.1.2), Skyboxify (3.4, 26.3) and Iris' glint fix (1.11.7). When that mod is updated, the module switches itself off until it is checked against the
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
@@ -229,24 +228,6 @@ pipeline for drawing, it asks the game again. With a shader pack the answer is t
 one it is the same object as before. The log says "Skyboxify module: sky layers are drawn with the shader
 pack's program" the first time that happens. Not yet tested in game.
 
-## cbbg module (needs cbbg 1.5 and Salt's Anti Aliasing; 26.3)
-
-cbbg draws the world into a main target with 16-bit float colour and dithers it down to the screen's 8 bits at
-the very end, which removes the colour banding in dark rooms and in the sky. Salt's Anti Aliasing runs FXAA, SMAA
-and its sharpening as post chains on that main target: FXAA writes its result into an internal target and copies
-it back. The game creates such internal targets with 8-bit colour (`PostChain.addToFrame`), and cbbg only gives
-float colour to the targets of the game's own menu blur. So with FXAA on, the picture was cut back to 8 bits
-before cbbg's dither and the banding came back (seen in game: no banding with Salt's Anti Aliasing taken out).
-
-The module gives the internal targets of Salt's post chains the main target's colour format when that is a float
-format. cbbg already switches the pipelines that draw into float targets to float variants
-(`FrontendRenderPass.setPipeline`), as it does for the blur. When cbbg is off, also while a shader pack is on
-(cbbg then turns itself off), the main target is 8-bit and nothing changes. The log says "cbbg module: Salt's
-Anti Aliasing post effect ... uses RGBA16_FLOAT for its targets" the first time it applies. Not yet tested in game.
-
-On 26.2 the same is not possible from here: cbbg keeps the float format there inside OpenGL (the texture still
-reports 8-bit), and the cbbg classes that would have to be called are renamed in its released jar.
-
 ## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
@@ -306,7 +287,7 @@ the delayed fullscreen of Cubes Without Borders).
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, cbbg, Weather |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
