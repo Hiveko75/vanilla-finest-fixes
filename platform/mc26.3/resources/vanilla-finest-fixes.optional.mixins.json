@@ -22,7 +22,8 @@
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin",
-    "skyboxify.SkyFeatureRendererMixin"
+    "skyboxify.SkyFeatureRendererMixin",
+    "cbbg.PostChainSaltTargetsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

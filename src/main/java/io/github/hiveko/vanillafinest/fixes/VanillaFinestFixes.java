@@ -95,6 +95,12 @@ public class VanillaFinestFixes implements ClientModInitializer {
             LOGGER.info("Skyboxify module active (its sky layers are drawn by the shader pack when one is on)");
         }
 
+        if (check("cbbg", "cbbg")) {
+            if (loader.isModLoaded("salts_anti_aliasing")) {
+                LOGGER.info("cbbg module active (Salt's Anti Aliasing effects keep cbbg's colour depth)");
+            }
+        }
+
         if (check("Skin Shuffle", "skinshuffle")) {
             LOGGER.info("Skin Shuffle module active (preview head follows the mouse with an animated player model)");
         }
