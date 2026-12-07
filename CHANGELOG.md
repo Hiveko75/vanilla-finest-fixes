@@ -1,12 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Button focus (all versions, new):** a button or slider clicked with the mouse no longer stays highlighted
-  until something else is clicked (Minecraft bug MC-259387, since 1.19.4). Keyboard navigation works as before.
-  Same idea as the mod Button Fix by loonz8, written here on its own; off when Button Fix is installed. Needs
-  Fabric API.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -36,6 +29,10 @@ when its mod has another version.
   longer crash the game with Improved Transparency on.
 - **ImageIO (all versions):** ImageIO's disk cache is off, so mods reading images through ImageIO no
   longer write a temp file per image.
+- **Button focus (all versions):** a button or slider clicked with the mouse no longer stays highlighted
+  until something else is clicked (Minecraft bug MC-259387, since 1.19.4). Keyboard navigation works as before.
+  Same idea as the mod Button Fix by loonz8, written here on its own; off when Button Fix is installed. Needs
+  Fabric API.
 - **Enchanted's Sodium Options (26.3 1.4.1 and 1.4.2, 26.2 1.3.1, 26.1.2 1.3.2, 1.21.11 1.1.8):** its option tooltips are drawn as normal Minecraft tooltips, wrapped to at most half the screen (Enhanced
   Tooltips' limit), so longer texts no longer leave single words on their own lines.
 - **Baby chicken subtitle:** the baby chicken's hurt sound gets its subtitle ("Chick hurts"): vanilla's sound
