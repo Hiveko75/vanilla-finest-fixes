@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Voxy shader fix removed:** the defaults it added for uniforms Voxy left out (`inIceCaves` in Complementary's
+  End light) are no longer needed; Complementary r5.10.1 declares it itself, and with Euphoria Patches 1.11.5 the End
+  compiles with Voxy (Hiveko, in game). The Voxy module keeps the Vulkan switch and the resize refresh.
+
 - **Skin Shuffle module also in the 26.2, 26.1.2 and 1.21.11 jars** (Skin Shuffle 2.13, 2.11 and 2.10): the
   preview's head follows the mouse with an animated player model and does not shiver, the title screen button
   is level with the bottom row, the player stands closer to the button, and the first nine skins get the
