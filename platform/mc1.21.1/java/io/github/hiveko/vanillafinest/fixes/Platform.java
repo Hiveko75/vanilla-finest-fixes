@@ -1,6 +1,9 @@
 package io.github.hiveko.vanillafinest.fixes;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.hiveko.vanillafinest.fixes.gui.ButtonFocus;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -23,5 +26,13 @@ public final class Platform {
     /** Partial tick of the frame being rendered (for interpolated view directions). */
     public static float partialTick(Minecraft client) {
         return client.getTimer().getGameTimeDeltaPartialTick(false);
+    }
+
+    /** Button focus module: screen mouse events (Fabric API). */
+    public static void registerScreenMouseHooks() {
+        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
+            ScreenMouseEvents.afterMouseClick(screen).register((s, mouseX, mouseY, button) -> ButtonFocus.afterClick(s));
+            ScreenMouseEvents.afterMouseRelease(screen).register((s, mouseX, mouseY, button) -> ButtonFocus.afterRelease(s));
+        });
     }
 }

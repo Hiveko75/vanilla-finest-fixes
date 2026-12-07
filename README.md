@@ -28,7 +28,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
-- ImageIO isn't tied to a mod and is always on.
+- ImageIO and Button focus aren't tied to a mod and are always on (Button focus needs Fabric API).
 
 | Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser | Cull Leaves |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -124,6 +124,18 @@ frame hitches (about 10% of the slow frames). Vanilla Finest Fixes turns that ca
 (`ImageIO.setUseCache(false)`), so ImageIO buffers in memory instead. This helps every mod that reads
 images through ImageIO, so it isn't tied to one mod; block textures are tiny, so memory use doesn't
 change noticeably.
+
+## Button focus module (always on, needs Fabric API)
+
+Since Minecraft 1.19.4 a button or slider clicked with the mouse keeps the keyboard focus, so it stays
+drawn highlighted (white outline, or the resource pack's focused look) until another widget takes the
+focus ([MC-259387](https://bugs.mojang.com/browse/MC/issues/MC-259387)). The module clears the screen's
+focus right after a mouse click on a button, and after the mouse button is let go on a slider, so the
+widget looks normal again. It works on every screen that uses Minecraft's own buttons and sliders, also
+mods' settings screens. Moving the focus with Tab and the arrow keys works as before.
+
+The idea comes from the mod Button Fix by loonz8 (LGPL-3.0); the module is written here on its own, with
+Fabric API's screen events. It stays off when Button Fix itself is installed.
 
 ## Voxy module (needs Voxy; 26.2 and 26.3)
 
@@ -276,11 +288,11 @@ the delayed fullscreen of Cubes Without Borders).
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
-| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
+| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO, Button focus |
 
 The mod declares that it provides `better-clouds-toggle`, `iris-glint-fix`,
 `voxy-disabler-on-vulkan` and `particle-transparency-fix` (as far as that version contains them), so Fabric refuses to load it

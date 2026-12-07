@@ -1,6 +1,7 @@
 package io.github.hiveko.vanillafinest.fixes;
 
 import io.github.hiveko.vanillafinest.fixes.clouds.CloudsToggle;
+import io.github.hiveko.vanillafinest.fixes.gui.ButtonFocus;
 import io.github.hiveko.vanillafinest.fixes.imageio.ImageIOCache;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -28,6 +29,8 @@ import org.slf4j.LoggerFactory;
  *       2.6.8's AirHaze particles, which crash the game without them. Mixin only.</li>
  *   <li><b>ImageIO</b> (imageio/, always on): ImageIO's disk cache is turned off at start-up, so mods
  *       reading textures through ImageIO no longer create a temp file per image on the render thread.</li>
+ *   <li><b>Button focus</b> (gui/, always on, needs Fabric API): a button or slider clicked with the mouse
+ *       no longer stays highlighted (MC-259387). Off when the mod Button Fix is installed.</li>
  *   <li><b>Voxy</b> (voxy/, 26.2 and 26.3): lets the game stay on Vulkan with Voxy installed and
  *       switches Voxy off for that session. Mixins only.</li>
  * </ul>
@@ -43,6 +46,12 @@ public class VanillaFinestFixes implements ClientModInitializer {
 
         if (ImageIOCache.init()) {
             LOGGER.info("ImageIO module active (ImageIO's disk cache is off, images are buffered in memory)");
+        }
+
+        if (ButtonFocus.init()) {
+            LOGGER.info("Button focus module active (buttons and sliders let go of the focus after a mouse click, MC-259387)");
+        } else if (loader.isModLoaded("buttonfix")) {
+            LOGGER.info("Button focus module off: Button Fix is installed and does the same");
         }
 
         if (check("Iris", "iris")) {

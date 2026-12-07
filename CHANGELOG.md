@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Button focus (all versions, new):** a button or slider clicked with the mouse no longer stays highlighted
+  until something else is clicked (Minecraft bug MC-259387, since 1.19.4). Keyboard navigation works as before.
+  Same idea as the mod Button Fix by loonz8, written here on its own; off when Button Fix is installed. Needs
+  Fabric API.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
