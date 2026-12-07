@@ -8,6 +8,7 @@
     "headbrowser.HeadBrowserMixin",
     "headbrowser.BrowseScreenMixin",
     "headbrowser.HeadBrowserConfigMixin",
+    "immersivestorms.SandstormParticlesMixin",
     "weather.OptionsWeatherRadiusMixin",
     "weather.SodiumWeatherRangeMixin",
     "skinshuffle.PictureInPictureRendererMixin",

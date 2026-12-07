@@ -177,7 +177,7 @@ button (its "Pause button" option reads as off there; the setting is not changed
 browser works as before. The 26.3 and 1.21.1 packs use the packs' own Head Browser ports, which do the
 same themselves.
 
-## Immersive Storms module (needs Immersive Storms 1.8.0; 26.3)
+## Immersive Storms module (needs Immersive Storms 1.8.0; 26.3, 26.2, 26.1.2)
 
 Sandstorm grains are much smaller: Immersive Storms spawns them at dust size 10, which Minecraft caps at 4
 (the largest dust); the module makes them 2.2 (redstone dust is 1), so a fresh grain is about one block
@@ -277,8 +277,8 @@ the delayed fullscreen of Cubes Without Borders).
 | File | Minecraft | Modules |
 |---|---|---|
 | `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
 | `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO |
 

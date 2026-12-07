@@ -1,29 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Voxy shader fix removed:** the defaults it added for uniforms Voxy left out (`inIceCaves` in Complementary's
-  End light) are no longer needed; Complementary r5.10.1 declares it itself, and with Euphoria Patches 1.11.5 the End
-  compiles with Voxy (Hiveko, in game). The Voxy module keeps the Vulkan switch and the resize refresh.
-
-- **Skin Shuffle module also in the 26.2, 26.1.2 and 1.21.11 jars** (Skin Shuffle 2.13, 2.11 and 2.10): the
-  preview's head follows the mouse with an animated player model and does not shiver, the title screen button
-  is level with the bottom row, the player stands closer to the button, and the first nine skins get the
-  quick-change keys 1 to 9. Same code as on 26.3; not yet tested in game on these versions.
-
-- **Voxy resize refresh (26.3):** the other size now stays until Voxy has drawn 3 frames with it
-  (`voxyResizeRefreshFrames`), not only for one tick. When a frame took longer than a tick, the game ran two
-  ticks in a row and the refresh reported both sizes before a frame was drawn, so nothing was resized although
-  the log said "done". The "done" line now says how many frames Voxy drew at the other size. Found by reading
-  the code after a report that the refresh did not help when the shader was switched on in a running world;
-  whether this was the cause there is not known, and it is not tested in game.
-
-- **Skyboxify module (26.3, Skyboxify 3.4):** with a shader pack on, the sky layers of Skyboxify (for example
-  Esperial End Sky) are now drawn by the shader pack's sky program. Before, Skyboxify fetched its pipeline
-  before Iris takes over the shaders for the frame, so the layers were drawn with Skyboxify's own shader into
-  the shader pack's colour buffer. With Mellow the Esperial End sky came out about three times as bright as
-  without a shader, and the pack's Skybox Brightness setting had no effect on it. Not yet tested in game.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -58,17 +34,17 @@ when its mod has another version.
 - **Baby chicken subtitle:** the baby chicken's hurt sound gets its subtitle ("Chick hurts"): vanilla's sound
   asks for `subtitles.entity.baby_chicken.hurt`, but the game only has a text for `…hurts`, so the subtitle
   showed the key.
-- **Immersive Storms 1.8.0 (26.3):** sandstorm grains are much smaller (dust size 2.2 instead of the
+- **Immersive Storms 1.8.0 (26.3, 26.2, 26.1.2):** sandstorm grains are much smaller (dust size 2.2 instead of the
   largest, 4): a fresh grain is about one block pixel across.
 - **Cull Leaves 4.1.2 (26.3, 26.2, 26.1.2):** the check that skips leaf blocks covered on all six sides
   (switched on by Better Leaves and Mizuno's leaves) creates no temporary objects. Cull Leaves made seven
   per leaf block in every chunk rebuild. The same leaves are hidden; the face test now gets the neighbour's
   own position instead of the leaf's.
-- **Skin Shuffle 2.14 (26.3):** with Entity Model Features and a resource pack that animates the player
+- **Skin Shuffle (26.3 2.14, 26.2 2.13, 26.1.2 2.11, 1.21.11 2.10):** with Entity Model Features and a resource pack that animates the player
   model, the head of the player in Skin Shuffle's preview follows the mouse again.
-- **Skin Shuffle 2.14 (26.3):** the preview no longer shivers. On the title screen its button is level with the
+- **Skin Shuffle (same versions):** the preview no longer shivers. On the title screen its button is level with the
   bottom row of buttons, and the preview player stands closer to the button (title screen and pause menu).
-- **Skin Shuffle quick-change keys (26.3):** the first nine skins answer the keys "Preset Keybind 1" to
+- **Skin Shuffle quick-change keys (same versions):** the first nine skins answer the keys "Preset Keybind 1" to
   "Preset Keybind 9" in the order they stand on Skin Shuffle's screen; skins after the ninth have no key.
   Skin Shuffle gave new skins no key, so the keys did nothing until each skin was set up by hand. The
   numbers follow the list when skins are added, deleted or moved. On a skin's edit screen the key button
@@ -80,9 +56,7 @@ when its mod has another version.
 - **Head Browser 2.6.x (26.2, 26.1.2, 1.21.11):** only in creative while in a world: taking heads (Head
   Browser also allowed it in survival singleplayer), the browse key and the pause-screen button.
 - **Voxy (26.2, 26.3):** the game stays on Vulkan with Voxy installed and Voxy is switched off for that
-  session. Shader packs' distant-terrain shaders compile again when the pack uses a value Iris does not
-  provide on this Minecraft version (Complementary r5.10 in the End on 26.3: `inIceCaves`); such values
-  are set to 0, the pack's own default, and shaders that already compile are not changed.
+  session.
 - **Voxy resize refresh (26.3, Voxy 0.2.20):** with a shader pack on, Voxy's distant terrain is slow after a world
   is opened or the shader is reloaded, and stays slow until the window is resized (on the test system Voxy's opaque
   pass took about 2.3 ms of GPU time instead of about 0.6 ms for the same terrain; the cause is not known). After a
@@ -92,11 +66,18 @@ when its mod has another version.
   `config/vanilla-finest-fixes.properties` chooses how: `buffers` (default), `window` (fullscreen is really toggled
   twice) or `off`; `voxyResizeRefreshDelayFrames`, `voxyResizeRefreshTicks` and `voxyResizeRefreshPixels` change
   the numbers.
+  The other size stays until Voxy has drawn 3 frames with it (`voxyResizeRefreshFrames`), not only for one tick:
+  when a frame took longer than a tick, the game ran two ticks in a row and both sizes were reported before a frame
+  was drawn, so nothing was resized. The "done" line in the log says how many frames Voxy drew at the other size.
 - **Window resize refresh (26.3):** 40 ticks after a world is on screen, while the game is in a plain window, the
   real window is made one pixel row lower and stays that way; the next world load takes the row back. On the test
   system a world loaded in a window ran at 61 to 66 fps after F11 where a fullscreen start reaches 88, until the
   window was resized after the world load. Tested: one row is enough, but fullscreen has to be entered from the
   changed size. `windowResizeRefresh` (`on`, `off`), `windowResizeRefreshDelayTicks`, `windowResizeRefreshPixels`.
+- **Skyboxify 3.4 (26.3):** with a shader pack on, the sky layers of Skyboxify (for example Esperial End Sky) are
+  drawn by the shader pack's sky program. Before, Skyboxify fetched its pipeline before Iris takes over the shaders
+  for the frame, so the layers went into the shader pack's colour buffer with Skyboxify's own shader; with Mellow
+  the Esperial End sky came out about three times as bright as without a shader.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu

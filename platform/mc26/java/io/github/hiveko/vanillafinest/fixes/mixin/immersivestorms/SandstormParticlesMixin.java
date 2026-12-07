@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * textures (dust_grain/var0-2, 8×8) hold a 1-pixel dot that grows to 2 and then 3×4 pixels with age. At
  * 2.2 the first dot is about one block pixel (1/16 block) on average, 0.7 to 1.3 of one with the random
  * size (Hiveko, 27 Nov; 1.5 made it about half a pixel). The ambient wind particles are not changed.
- * Immersive Storms module (26.3, 1.8.0 only; see {@link io.github.hiveko.vanillafinest.fixes.MixinPlugin});
+ * Immersive Storms module (26.3, 26.2, 26.1.2; 1.8.0 only, the three builds have the same code here; see {@link io.github.hiveko.vanillafinest.fixes.MixinPlugin});
  * targeted by name.
  */
 @Mixin(targets = "com.thedeathlycow.immersive.storms.world.SandstormParticles", remap = false)
