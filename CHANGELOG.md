@@ -1,20 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Polytone (26.2, 26.1.2, new):** leaving a world no longer logs "Rendersystem called from wrong thread": Polytone's
-  cleanup of its coloured light textures runs on the main thread instead of the network thread, so the textures
-  are freed and the other mods' log-out steps run too.
-- **Menu pictures inside out with a shader pack (26.2, new):** after a restart with a shader pack selected, Skin
-  Shuffle's player on the title screen (and the other small entity pictures in menus) showed the back of the
-  head and the inside of the body, because Iris 1.11.2 also switches the depth convention for the menus. While
-  such a picture is drawn, Iris now sees no shader pack, as Iris 1.11.4 and newer do by themselves.
-- **Voxy shader fix (26.2, 26.3) is back:** it was taken out on 7 December on the belief that Complementary
-  r5.10.1 and Euphoria Patches 1.11.5 no longer need it. That was wrong: on 26.3 with Voxy 0.2.20, Complementary
-  Unbound r5.10.1 (plain and with Euphoria Patches 1.11.6) again failed to compile Voxy's distant terrain shader
-  in the End ("undefined variable inIceCaves"), and Voxy posted the error in chat. The fix declares such
-  uniforms with the pack's own default (0.0) when Voxy left them out.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -76,6 +61,10 @@ when its mod has another version.
   Browser also allowed it in survival singleplayer), the browse key and the pause-screen button.
 - **Voxy (26.2, 26.3):** the game stays on Vulkan with Voxy installed and Voxy is switched off for that
   session.
+- **Voxy shader patch (26.2, 26.3):** when Voxy's version of a shader pack's program uses a uniform that Voxy left
+  out, the uniform is declared with the pack's own default (0.0), so the program compiles. Complementary Unbound
+  r5.10.1 (plain and with Euphoria Patches 1.11.6) failed this way in the End on 26.3 ("undefined variable
+  inIceCaves"), and Voxy posted the error in chat.
 - **Voxy resize refresh (26.3, Voxy 0.2.20):** with a shader pack on, Voxy's distant terrain is slow after a world
   is opened or the shader is reloaded, and stays slow until the window is resized (on the test system Voxy's opaque
   pass took about 2.3 ms of GPU time instead of about 0.6 ms for the same terrain; the cause is not known). After a
@@ -97,6 +86,13 @@ when its mod has another version.
   drawn by the shader pack's sky program. Before, Skyboxify fetched its pipeline before Iris takes over the shaders
   for the frame, so the layers went into the shader pack's colour buffer with Skyboxify's own shader; with Mellow
   the Esperial End sky came out about three times as bright as without a shader.
+- **Menu pictures inside out with a shader pack (26.2, Iris 1.11.2):** after a restart with a shader pack selected,
+  Skin Shuffle's player on the title screen (and the other small entity pictures in menus) showed the back of the
+  head and the inside of the body, because Iris 1.11.2 also switches the depth convention for the menus. While
+  such a picture is drawn, Iris now sees no shader pack, as Iris 1.11.4 and newer do by themselves.
+- **Polytone (26.2, 26.1.2):** leaving a world no longer logs "Rendersystem called from wrong thread": Polytone's
+  cleanup of its coloured light textures runs on the main thread instead of the network thread, so the textures
+  are freed and the other mods' log-out steps run too.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu
