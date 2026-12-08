@@ -32,6 +32,7 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
 
 | Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser | Cull Leaves |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 26.4 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | – | 1.4.1, 1.4.2 | – | 4.1.2 |
 | 26.3 | 1.11.x | 1.11.7 | 1.15.x | 0.2.20 | 1.6.10 | 1.0.5 | 2.6.8 | 1.4.1, 1.4.2 | – (own port) | 4.1.2 |
 | 26.2 | 1.11.x | – | 1.14.x | 0.2.19 | 1.6.9 | 1.0.5 | – | – | 2.6.4 | 4.1.2 |
 | 26.1.2 | 1.11.x | – | 1.13.x | – | 1.5.1 | 1.0.5 | – | – | 2.6.4 | 4.1.2 |
@@ -326,6 +327,7 @@ the delayed fullscreen of Cubes Without Borders).
 
 | File | Minecraft | Modules |
 |---|---|---|
+| `vanilla-finest-fixes-*+mc26.4.jar` | 26.4 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather (the 26.3 modules without Atmospherics and Skyboxify) |
 | `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
 | `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
 | `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
@@ -371,7 +373,7 @@ GitHub Actions: *Build* builds every jar; *Release* builds them and publishes a 
 version's `CHANGELOG.md` section as notes. Locally (Java 25 and 21):
 
 ```
-./gradlew build -Pmc=26.3        # or 26.2, 26.1.2 -> build/libs
+./gradlew build -Pmc=26.3        # or 26.4, 26.2, 26.1.2 -> build/libs
 ./gradlew -p mc1.21.11 build     # -> mc1.21.11/build/libs
 ./gradlew -p mc1.21.1 build      # -> mc1.21.1/build/libs
 ```

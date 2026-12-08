@@ -9,7 +9,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
@@ -49,8 +48,8 @@ public final class VanillaTooltips {
 
         ClientTooltipPositioner positioner = Minecraft.getInstance().getLastInputType().isKeyboard()
                 ? (screenWidth, screenHeight, x, y, width, height) -> new Vector2i(
-                        Mth.clamp(state.x() + state.padding(), 4, Math.max(4, screenWidth - width - 4)),
-                        Mth.clamp(state.y() + state.padding(), 4, Math.max(4, screenHeight - height - 4)))
+                        Math.clamp(state.x() + state.padding(), 4, Math.max(4, screenWidth - width - 4)),
+                        Math.clamp(state.y() + state.padding(), 4, Math.max(4, screenHeight - height - 4)))
                 : DefaultTooltipPositioner.INSTANCE;
         graphics.setTooltipForNextFrame(font, lines, positioner, mouseX, mouseY, true);
     }

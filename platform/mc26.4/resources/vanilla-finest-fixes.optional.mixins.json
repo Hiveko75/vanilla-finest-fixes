@@ -1,0 +1,29 @@
+{
+  "required": false,
+  "package": "io.github.hiveko.vanillafinest.fixes.mixin",
+  "plugin": "io.github.hiveko.vanillafinest.fixes.MixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "voxy.IrisShaderPatchMixin",
+    "voxy.IrisVoxyRenderPipelineDataMixin",
+    "voxy.VoxyRenderSystemMixin",
+    "voxy.WindowInvoker",
+    "voxy.MinecraftInvoker",
+    "voxy.ResizeRefreshTickMixin",
+    "window.WindowResizeRefreshTickMixin",
+    "eso.TooltipRenderHelperMixin",
+    "weather.OptionsWeatherRadiusMixin",
+    "immersivestorms.SandstormParticlesMixin",
+    "flashback.FlashbackIconBarMixin",
+    "skinshuffle.PictureInPictureRendererMixin",
+    "skinshuffle.EmfHeadAnglesMixin",
+    "skinshuffle.TitleScreenMixin",
+    "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPresetManagerMixin",
+    "skinshuffle.SkinCustomizationTabMixin",
+    "cullleaves.CullLeavesClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
