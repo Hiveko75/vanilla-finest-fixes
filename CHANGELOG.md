@@ -1,13 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **Polytone and MaLiLib (26.1.2, new):** the Vanilla edition no longer fails to load its resources at start-up.
-  Polytone 26.1.2-6.9.4 put its coloured light code into MaLiLib's terrain shader, whose own uniform block has a
-  member of the same name as the game's Globals block (`UseRgss`), so the shader did not link and the game stopped
-  loading its resources. Other mods' shaders are now left alone unless they import Globals themselves, as
-  Polytone 26.2 does by itself.
-
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps
@@ -101,6 +93,10 @@ when its mod has another version.
 - **Polytone (26.2, 26.1.2):** leaving a world no longer logs "Rendersystem called from wrong thread": Polytone's
   cleanup of its coloured light textures runs on the main thread instead of the network thread, so the textures
   are freed and the other mods' log-out steps run too.
+- **Polytone and MaLiLib (26.1.2):** Polytone 26.1.2-6.9.4 put its coloured light code into MaLiLib's terrain
+  shader, whose own uniform block has a member of the same name as the game's Globals block (`UseRgss`), so the
+  shader did not link and the game stopped loading its resources. Other mods' shaders are now left alone unless
+  they import Globals themselves, as Polytone 26.2 does by itself.
 - **Flashback 0.50.0** (26.3): checked and accepted by the Flashback module (replay button in the icon row).
 
 The translation modules that earlier test builds had (hard-coded texts, data pack texts, shader menu
