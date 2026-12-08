@@ -4,6 +4,8 @@
   "plugin": "io.github.hiveko.vanillafinest.fixes.MixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "voxy.IrisShaderPatchMixin",
+    "voxy.IrisVoxyRenderPipelineDataMixin",
     "voxy.VoxyRenderSystemMixin",
     "voxy.WindowInvoker",
     "voxy.MinecraftInvoker",

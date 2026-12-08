@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Voxy shader fix (26.2, 26.3) is back:** it was taken out on 7 December on the belief that Complementary
+  r5.10.1 and Euphoria Patches 1.11.5 no longer need it. That was wrong: on 26.3 with Voxy 0.2.20, Complementary
+  Unbound r5.10.1 (plain and with Euphoria Patches 1.11.6) again failed to compile Voxy's distant terrain shader
+  in the End ("undefined variable inIceCaves"), and Voxy posted the error in chat. The fix declares such
+  uniforms with the pack's own default (0.0) when Voxy left them out.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

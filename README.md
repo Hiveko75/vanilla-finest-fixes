@@ -143,6 +143,17 @@ Voxy only renders with OpenGL and forces Minecraft onto OpenGL even when Vulkan 
 this module the game stays on the selected Vulkan graphics API and Voxy is switched off for that
 session. On OpenGL nothing changes. It does not make Voxy work on Vulkan.
 
+**Shader packs' Voxy shaders:** a shader pack lists the uniforms its Voxy shader needs. Voxy leaves out
+any that Iris does not provide on this Minecraft version, and the pack's own default for it is not part
+of Voxy's shader, so the shader fails to compile ("undefined variable"), Voxy draws distant terrain
+without the shader pack and posts the error in chat. Complementary r5.10 on 26.3 does this with
+`inIceCaves` (ice caves only exist from Minecraft 26.4; its `voxy.json` only asks for it on 26.4, but
+its volumetric light code uses it from 26.2 on). Vanilla Finest Fixes declares such uniforms as
+`const float NAME = 0.0;` in front of the pack's code (the pack's own default): every uniform the pack
+asked for that Voxy left out, plus a short list of known ones like `inIceCaves`, but only when the shader
+uses it and declares it nowhere, so a shader that already compiles is never changed. The log names
+the uniforms once ("Voxy shader fix: …").
+
 **Resize refresh (26.3, Voxy 0.2.20 only):** on the test system (RTX 5090, 3840x2160, Iris 1.11.7,
 Complementary Unbound + Euphoria Patches) a newly created Voxy renderer, after joining a world, after a
 shader reload, or after Voxy or its rendering was switched off and on, needs about 2.3 ms of GPU time for
@@ -320,6 +331,10 @@ together with the old separate mods.
   layer further out (priority 2000), creates the Vulkan device after Voxy's refusal and skips
   `VoxyClient.initVoxyClient()` on Vulkan. Real Vulkan failures are passed on, so Minecraft's normal
   fallback still works.
+- Voxy shader uniforms: `IrisShaderPatch.getUniformList()` is captured when Voxy builds the uniform
+  block; `IrisVoxyRenderPipelineData.opaqueFragPatch()` / `translucentFragPatch()` get the missing
+  declarations in front (`MissingUniforms`). Both mixins are in the non-required configuration
+  (`vanilla-finest-fixes.optional.mixins.json`), so a problem there only logs an error.
 - Cull Leaves: `CullLeavesClient.shouldHideBlock` is replaced (`@Overwrite`, targeted by class name, in
   the non-required configuration); the check itself is `InnerLeaves` in `platform/mc26/`.
 

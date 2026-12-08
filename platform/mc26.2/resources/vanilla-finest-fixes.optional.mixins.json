@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "eso.TooltipRenderHelperMixin",
+    "voxy.IrisShaderPatchMixin",
+    "voxy.IrisVoxyRenderPipelineDataMixin",
     "headbrowser.HeadBrowserMixin",
     "headbrowser.BrowseScreenMixin",
     "headbrowser.HeadBrowserConfigMixin",
