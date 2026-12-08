@@ -240,6 +240,17 @@ pipeline for drawing, it asks the game again. With a shader pack the answer is t
 one it is the same object as before. The log says "Skyboxify module: sky layers are drawn with the shader
 pack's program" the first time that happens. Not yet tested in game.
 
+## Picture-in-picture depth fix (26.2, Iris 1.11.2)
+
+With a shader pack selected, Iris 1.11.2 switches Minecraft 26.2's reversed depth back to the classic one
+everywhere, also while the menus draw their small pictures. Those pictures (Skin Shuffle's player on the
+title screen, the player in the inventory, other entity previews) then came out inside out: the faces
+furthest away covered the near ones, so the player showed the back of its head and the inside of its back.
+It started after a restart with a shader pack selected and went away when the shader pack was switched off.
+Iris 1.11.4 and newer only switch while the world is drawn; 26.2 keeps 1.11.2 for Voxy 0.2.19. While such a
+picture is drawn, the module answers Iris' "is a pack in use" check with "no", so the picture keeps the game's
+own depth from start to end. Key `iris.pipdepth=1.11.2`.
+
 ## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin

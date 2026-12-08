@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Menu pictures inside out with a shader pack (26.2, new):** after a restart with a shader pack selected, Skin
+  Shuffle's player on the title screen (and the other small entity pictures in menus) showed the back of the
+  head and the inside of the body, because Iris 1.11.2 also switches the depth convention for the menus. While
+  such a picture is drawn, Iris now sees no shader pack, as Iris 1.11.4 and newer do by themselves.
 - **Voxy shader fix (26.2, 26.3) is back:** it was taken out on 7 December on the belief that Complementary
   r5.10.1 and Euphoria Patches 1.11.5 no longer need it. That was wrong: on 26.3 with Voxy 0.2.20, Complementary
   Unbound r5.10.1 (plain and with Euphoria Patches 1.11.6) again failed to compile Voxy's distant terrain shader

@@ -23,7 +23,9 @@
     "skinshuffle.OpenCarouselButtonMixin",
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
-    "cullleaves.CullLeavesClientMixin"
+    "cullleaves.CullLeavesClientMixin",
+    "iris.PipPrepareMixin",
+    "iris.IrisPipDepthMixin"
   ],
   "injectors": {
     "defaultRequire": 1
