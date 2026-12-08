@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Polytone and MaLiLib (26.1.2, new):** the Vanilla edition no longer fails to load its resources at start-up.
+  Polytone 26.1.2-6.9.4 put its coloured light code into MaLiLib's terrain shader, whose own uniform block has a
+  member of the same name as the game's Globals block (`UseRgss`), so the shader did not link and the game stopped
+  loading its resources. Other mods' shaders are now left alone unless they import Globals themselves, as
+  Polytone 26.2 does by itself.
+
 ## 1.0.0
 
 First version. The fix modules of Vanilla Finest Helper (never published) moved here; the helper keeps

@@ -18,7 +18,8 @@
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin",
-    "polytone.PolytoneLogOutMixin"
+    "polytone.PolytoneLogOutMixin",
+    "polytone.PolytoneShaderGlobalsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

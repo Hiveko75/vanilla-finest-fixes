@@ -260,6 +260,13 @@ while handling a packet"): the texture was not freed, and the disconnect listene
 skipped. The module hands such a call to the game's main thread, where Polytone does the same cleanup a
 moment later. Calls that already come on the main thread are left alone. Key `polytone=*`.
 
+26.1.2 only: Polytone 26.1.2-6.9.4 adds its coloured light code to every vertex shader that reads the
+lightmap, also to other mods' shaders, and that code imports the game's Globals block. MaLiLib 0.28.13 declares
+`UseRgss`, one of Globals' members, in its own block in `legacy_terrain`, so that program no longer links and the
+resource reload fails ("Failed to load required shader programs"). The module skips other mods' shaders that do
+not import Globals themselves, the same check Polytone 26.2-6.11.0 has. The game's own shaders are patched as
+before.
+
 ## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
