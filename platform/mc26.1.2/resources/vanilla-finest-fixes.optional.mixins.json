@@ -17,7 +17,8 @@
     "skinshuffle.OpenCarouselButtonMixin",
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
-    "cullleaves.CullLeavesClientMixin"
+    "cullleaves.CullLeavesClientMixin",
+    "polytone.PolytoneLogOutMixin"
   ],
   "injectors": {
     "defaultRequire": 1

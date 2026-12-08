@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Polytone (26.2, 26.1.2, new):** leaving a world no longer logs "Rendersystem called from wrong thread": Polytone's
+  cleanup of its coloured light textures runs on the main thread instead of the network thread, so the textures
+  are freed and the other mods' log-out steps run too.
 - **Menu pictures inside out with a shader pack (26.2, new):** after a restart with a shader pack selected, Skin
   Shuffle's player on the title screen (and the other small entity pictures in menus) showed the back of the
   head and the inside of the body, because Iris 1.11.2 also switches the depth convention for the menus. While

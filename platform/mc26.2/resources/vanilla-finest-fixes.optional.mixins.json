@@ -25,7 +25,8 @@
     "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin",
     "iris.PipPrepareMixin",
-    "iris.IrisPipDepthMixin"
+    "iris.IrisPipDepthMixin",
+    "polytone.PolytoneLogOutMixin"
   ],
   "injectors": {
     "defaultRequire": 1

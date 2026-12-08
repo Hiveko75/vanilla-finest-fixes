@@ -251,6 +251,15 @@ Iris 1.11.4 and newer only switch while the world is drawn; 26.2 keeps 1.11.2 fo
 picture is drawn, the module answers Iris' "is a pack in use" check with "no", so the picture keeps the game's
 own depth from start to end. Key `iris.pipdepth=1.11.2`.
 
+## Polytone module (26.2, 26.1.2)
+
+When you leave a world, Polytone frees the textures of its coloured light volume from Fabric's disconnect
+event. Leaving a single player world fires that event on the network thread, so the first texture delete
+stopped with "Rendersystem called from wrong thread" (logged by ViaFabricPlus as "An exception occurred
+while handling a packet"): the texture was not freed, and the disconnect listeners after Polytone's were
+skipped. The module hands such a call to the game's main thread, where Polytone does the same cleanup a
+moment later. Calls that already come on the main thread are left alone. Key `polytone=*`.
+
 ## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
