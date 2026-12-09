@@ -28,7 +28,8 @@ part of the mod's version (`1.6.10` for `1.6.10-26.3`):
   new version and added to the list.
 - Modules that only read a mod's settings by name accept the same minor version: the Iris
   transparency restore (for example Iris 1.11.x) and Better Clouds (for example 1.15.x).
-- ImageIO and Button focus aren't tied to a mod and are always on (Button focus needs Fabric API).
+- ImageIO, Button focus and Next music track aren't tied to a mod and are always on (Button focus and Next
+  music track need Fabric API).
 
 | Minecraft | Iris | glint fix | Better Clouds | Voxy | Elytra Contrails | Touch'n Motion | Atmospherics | Ench. Sodium Options | Head Browser | Cull Leaves |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -137,6 +138,19 @@ mods' settings screens. Moving the focus with Tab and the arrow keys works as be
 
 The idea comes from the mod Button Fix by loonz8 (LGPL-3.0); the module is written here on its own, with
 Fabric API's screen events. It stays off when Button Fix itself is installed.
+
+## Next music track module (always on, needs Fabric API)
+
+Adds the key binding "Next music track" (category "Music", unbound by default). Pressed while playing, it
+stops the background music and starts a new track at once. The game picks the track from the music that
+fits the moment (biome, dimension, creative mode), the same way it picks the next track by itself, so
+resource packs that change the music lists or their weights (for example Fair Melodies) apply as usual.
+On 1.21.11 and newer the game's own "Now playing" notice shows the new track when it is switched on
+in the options (1.21.1 has no such notice). The key works like every other key binding, so not while a
+screen is open (pause menu, title screen).
+
+The idea comes from Simple Music Control by pajic (MIT); the module is written here on its own. It stays
+off when Simple Music Control is installed, which has its own key for this.
 
 ## Voxy module (needs Voxy; 26.2 and 26.3)
 
@@ -327,12 +341,12 @@ the delayed fullscreen of Cubes Without Borders).
 
 | File | Minecraft | Modules |
 |---|---|---|
-| `vanilla-finest-fixes-*+mc26.4.jar` | 26.4 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather (the 26.3 modules without Atmospherics and Skyboxify) |
-| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
-| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
-| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
-| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO, Button focus |
+| `vanilla-finest-fixes-*+mc26.4.jar` | 26.4 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Next music track, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Weather (the 26.3 modules without Atmospherics and Skyboxify) |
+| `vanilla-finest-fixes-*+mc26.3.jar` | 26.3 | Iris (with glint fix), Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, Atmospherics, ImageIO, Button focus, Next music track, Enchanted's Sodium Options, Immersive Storms, Skin Shuffle, Cull Leaves, Skyboxify, Weather |
+| `vanilla-finest-fixes-*+mc26.2.jar` | 26.2 | Iris, Better Clouds, Voxy, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Next music track, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc26.1.2.jar` | 26.1.2 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Next music track, Enchanted's Sodium Options, Immersive Storms, Head Browser, Skin Shuffle, Cull Leaves, Weather |
+| `vanilla-finest-fixes-*+mc1.21.11.jar` | 1.21.11 | Iris, Better Clouds, Elytra Contrails, Touch'n Motion, ImageIO, Button focus, Next music track, Enchanted's Sodium Options, Head Browser, Skin Shuffle, Weather |
+| `vanilla-finest-fixes-*+mc1.21.1.jar` | 1.21, 1.21.1 | Iris, Better Clouds, Elytra Contrails (player trails), Touch'n Motion, ImageIO, Button focus, Next music track |
 
 The mod declares that it provides `better-clouds-toggle`, `iris-glint-fix`,
 `voxy-disabler-on-vulkan` and `particle-transparency-fix` (as far as that version contains them), so Fabric refuses to load it

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Next music track module (all versions, always on, needs Fabric API):** key binding "Next music track"
+  (category "Music", unbound) that stops the background music and starts a new track picked by the game for
+  the current situation. Off when Simple Music Control is installed. Idea from Simple Music Control (MIT);
+  own code.
 - **Minecraft 26.4:** new jar `vanilla-finest-fixes-*+mc26.4.jar`, made from the 26.3 one. The module versions
   are the same as on 26.3; most of those mods have no 26.4 build yet, so their modules stay off until a build
   in a listed version turns up. Left out: the Atmospherics module (26.4 no longer has the particle pipeline
