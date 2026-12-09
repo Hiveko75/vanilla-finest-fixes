@@ -12,6 +12,12 @@
   lookup it hooked) and the Skyboxify module (26.4 changed how pipelines are compiled); both mods have no 26.4
   version. Changed for 26.4: the Vulkan device hook passes the two new arguments of `GpuBackend.createDevice`
   on unchanged, and the Flashback module reads a button's visibility through `isVisible()`.
+- **Skin Shuffle module: Skin Shuffle 2.15 (26.3, 26.2).** 2.15 makes the preview head follow the mouse with
+  Entity Model Features itself, so our part for that (and the preview hooks it needs) stays off with 2.15;
+  it has its own key, `skinshuffle.preview`, listing only the earlier versions. 2.15 draws the button
+  preview as a widget of its own: on the title screen it is moved together with the button onto the bottom
+  row, and its player stands 8 pixels lower, as before. The key numbering and the greyed key button work
+  on 2.15 unchanged.
 - Enchanted's Sodium Options module: the tooltip position uses Java's `Math.clamp` (26.4 removed the game's
   integer `Mth.clamp`); same result on every version.
 

@@ -21,6 +21,7 @@
     "skinshuffle.EmfHeadAnglesMixin",
     "skinshuffle.TitleScreenMixin",
     "skinshuffle.OpenCarouselButtonMixin",
+    "skinshuffle.SkinPreviewWidgetMixin",
     "skinshuffle.SkinPresetManagerMixin",
     "skinshuffle.SkinCustomizationTabMixin",
     "cullleaves.CullLeavesClientMixin",

@@ -114,7 +114,10 @@ public class VanillaFinestFixes implements ClientModInitializer {
         }
 
         if (check("Skin Shuffle", "skinshuffle")) {
-            LOGGER.info("Skin Shuffle module active (preview head follows the mouse with an animated player model)");
+            LOGGER.info("Skin Shuffle module active (skin keys follow the list order, title button on the bottom row)");
+            if (ModuleCheck.matches("skinshuffle.preview")) {
+                LOGGER.info("Skin Shuffle preview head follows the mouse with an animated player model");
+            }
         }
 
         if (check("Head Browser", "headbrowser")) {

@@ -282,7 +282,7 @@ resource reload fails ("Failed to load required shader programs"). The module sk
 not import Globals themselves, the same check Polytone 26.2-6.11.0 has. The game's own shaders are patched as
 before.
 
-## Skin Shuffle module (26.3: Skin Shuffle 2.14; 26.2: 2.13; 26.1.2: 2.11; 1.21.11: 2.10)
+## Skin Shuffle module (26.3: Skin Shuffle 2.14 and 2.15; 26.2: 2.13 and 2.15; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
 Shuffle's preview (title screen, pause menu, its own screens) looked straight ahead instead of following
@@ -293,13 +293,17 @@ preview is drawn. Such a preview also has nowhere to keep an animation's variabl
 animations that ease values in by the frame's length, or move with the entity's age, came out a little
 different every frame and the model shivered; for these previews the frame length and the age are held at
 fixed values (so the preview does not breathe). Nothing changes for entities in the world or in the
-inventory.
+inventory. Skin Shuffle 2.15 does this itself (head angles, age, frame length, and it also keeps the
+animation's variables), so with 2.15 this part stays off: it has its own key, `skinshuffle.preview`, which
+only lists the versions before 2.15.
 
 On the title screen, Skin Shuffle's button (and the preview standing on it) is moved onto the same line as
 the bottom row of buttons (Options, Quit Game). Skin Shuffle puts it where that row normally is; in the
 packs the row sits lower because of the row of icon buttons above it. The player of the button preview
 (title screen and pause menu) stands 8 pixels lower, so its feet are level with the bottom edge of the
-row of buttons above.
+row of buttons above. Up to 2.14 the button draws the preview, so the preview moves with it. In 2.15 the
+preview is a widget of its own, placed relative to where the button was first put; the module moves it by
+the same amount as the button and draws its player 8 pixels lower in the same way.
 
 Skin Shuffle's nine quick-change keys ("Preset Keybind 1" to "9") only work for skins that were given a
 number on their edit screen, and new skins get none. The module numbers the first nine skins 1 to 9 in the
@@ -308,9 +312,12 @@ when skins are added, deleted or moved. Skins after the ninth have no number. On
 is greyed out and only shows the key; its tooltip says that the number follows the skin's place in the list.
 
 The four jars do the same. The places the module hooks into exist in all four Skin Shuffle versions (checked in
-the jars; in 2.13 and 2.11 that code is the same as in 2.14). On 26.1.2 and 1.21.11 the game's own method the
+the jars; in 2.13 and 2.11 that code is the same as in 2.14). In 2.15.1 (26.3 and 26.2 builds) the key button
+and the save and load methods the key numbering uses are unchanged; the preview widget was checked in both
+builds. On 26.1.2 and 1.21.11 the game's own method the
 preview is watched through has one argument less; on 1.21.11 the title screen is drawn by `render`, and the
-hooks inside Skin Shuffle's code are written with the game's intermediary names. Tested in game on 26.3 only.
+hooks inside Skin Shuffle's code are written with the game's intermediary names. Tested in game on 26.3 with
+2.14 only; 2.15 is checked in the jars, not yet in game.
 
 ## Weather module (26.3, 26.2, 26.1.2, 1.21.11)
 
