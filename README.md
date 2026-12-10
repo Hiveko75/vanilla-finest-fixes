@@ -282,7 +282,7 @@ resource reload fails ("Failed to load required shader programs"). The module sk
 not import Globals themselves, the same check Polytone 26.2-6.11.0 has. The game's own shaders are patched as
 before.
 
-## Skin Shuffle module (26.3: Skin Shuffle 2.14 and 2.15; 26.2: 2.13 and 2.15; 26.1.2: 2.11; 1.21.11: 2.10)
+## Skin Shuffle module (26.4: Skin Shuffle 2.16; 26.3: 2.14 and 2.15; 26.2: 2.13, 2.15 and 2.16; 26.1.2: 2.11; 1.21.11: 2.10)
 
 With Entity Model Features and a resource pack that animates the player model, the player in Skin
 Shuffle's preview (title screen, pause menu, its own screens) looked straight ahead instead of following
@@ -314,7 +314,9 @@ is greyed out and only shows the key; its tooltip says that the number follows t
 The four jars do the same. The places the module hooks into exist in all four Skin Shuffle versions (checked in
 the jars; in 2.13 and 2.11 that code is the same as in 2.14). In 2.15.1 (26.3 and 26.2 builds) the key button
 and the save and load methods the key numbering uses are unchanged; the preview widget was checked in both
-builds. On 26.1.2 and 1.21.11 the game's own method the
+builds. 2.16.0 (26.2 and 26.4 builds) leaves those classes as they were in 2.15.1; on 26.4 the game's
+`CycleButton$Builder.create` takes an `AbstractCycleButton$OnValueChange`, so the key button hook names both
+forms and matches the one the game has. On 26.1.2 and 1.21.11 the game's own method the
 preview is watched through has one argument less; on 1.21.11 the title screen is drawn by `render`, and the
 hooks inside Skin Shuffle's code are written with the game's intermediary names. Tested in game on 26.3 with
 2.14 only; 2.15 is checked in the jars, not yet in game.

@@ -23,8 +23,15 @@ public abstract class SkinCustomizationTabMixin {
             + "IIIILnet/minecraft/network/chat/Component;"
             + "Lnet/minecraft/client/gui/components/CycleButton$OnValueChange;)"
             + "Lnet/minecraft/client/gui/components/CycleButton;";
+    /** 26.4: the listener type moved to AbstractCycleButton. Only one of the two targets exists per version. */
+    private static final String CREATE_26_4 = "Lnet/minecraft/client/gui/components/CycleButton$Builder;create("
+            + "IIIILnet/minecraft/network/chat/Component;"
+            + "Lnet/minecraft/client/gui/components/AbstractCycleButton$OnValueChange;)"
+            + "Lnet/minecraft/client/gui/components/CycleButton;";
 
-    @ModifyExpressionValue(method = "initialize", at = @At(value = "INVOKE", target = CREATE, remap = false),
+    @ModifyExpressionValue(method = "initialize", at = {
+            @At(value = "INVOKE", target = CREATE, remap = false),
+            @At(value = "INVOKE", target = CREATE_26_4, remap = false)},
             require = 0, remap = false)
     private CycleButton<?> vanillaFinest$showKeyOnly(CycleButton<?> button) {
         button.active = false;

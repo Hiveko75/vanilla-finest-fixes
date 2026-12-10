@@ -18,6 +18,9 @@
   preview as a widget of its own: on the title screen it is moved together with the button onto the bottom
   row, and its player stands 8 pixels lower, as before. The key numbering and the greyed key button work
   on 2.15 unchanged.
+- **Skin Shuffle module: Skin Shuffle 2.16 (26.2, 26.4).** Same classes as 2.15 where the module hooks in. On
+  26.4 the game's cycle button builder takes a listener of another type, so the greyed key button hook
+  names both forms; before, it would have done nothing there.
 - Enchanted's Sodium Options module: the tooltip position uses Java's `Math.clamp` (26.4 removed the game's
   integer `Mth.clamp`); same result on every version.
 
