@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - **Next music track module (all versions, always on, needs Fabric API):** key binding "Next music track"
   (category "Music", unbound) that stops the background music and starts a new track picked by the game for
