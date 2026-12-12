@@ -2,6 +2,10 @@
 
 ## 1.0.1
 
+- **26.3: newer mod versions accepted** (checked against the new jars): Elytra Contrails 1.6.11 (the trail hooks are
+  in the same methods; 1.6.11 moves entity trails into `gatherEntityTrailsInIterable`, which the module already
+  covers), Atmospherics 2.6.9 (its air haze still has no Improved Transparency pipelines, so the fallback stays
+  needed) and Immersive Storms 1.8.1 (the sand grain size call is unchanged).
 - **Next music track module (all versions, always on, needs Fabric API):** key binding "Next music track"
   (category "Music", unbound) that stops the background music and starts a new track picked by the game for
   the current situation. Off when Simple Music Control is installed. Idea from Simple Music Control (MIT);
